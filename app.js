@@ -27,10 +27,9 @@
   const HULL_TOP = "1473,395 1559,382 1868,258 1963,249 1980,387 2401,430 2427,533 2530,567 2527,825 2427,834 2401,928 1980,928 1963,1134 1894,1134 1877,1014 1825,808 1585,808 1473,567";
   const S_TEXT_MAX = 150; // 소형 패드 안에서 "사용중(핸들)"이 차지할 최대 가로 길이
 
-  const stage = $("#stage"), shop = $("#shop"), lobby = $("#lobby"), back = $("#btnBack");
+  const stage = $("#stage"), shop = $("#shop"), lobby = $("#lobby"), intro = $("#intro"), back = $("#btnBack");
   const svgP = $("#svgPersp"), svgT = $("#svgTop"), svg8 = $("#svg890"), hint = $("#hint");
   let state = "home";
-  let lobbyFrom = "z890"; // 로비에서 뒤로 갈 곳 (금성에서 왔으면 첫 화면)
   let padStatus = {};      // 패드 번호 -> {handle, ship, expires_at}
   let statusSkew = 0;      // 서버 시계 - 내 시계
   let pollTimer = null;
@@ -108,11 +107,10 @@
   const minLeft = (b) => Math.max(1, Math.ceil((b.expires_at - (Date.now() + statusSkew)) / 60000));
 
   function go(next) {
-    if (next === "lobby" && state !== "lobby") lobbyFrom = state === "home" ? "home" : "z890";
     state = next;
-    const inShop = next === "shop", inLobby = next === "lobby";
-    stage.hidden = inShop || inLobby; shop.hidden = !inShop; lobby.hidden = !inLobby;
-    if (!inShop && !inLobby) { stage.dataset.state = next; }
+    const inShop = next === "shop", inLobby = next === "lobby", inIntro = next === "intro";
+    stage.hidden = inShop || inLobby || inIntro; shop.hidden = !inShop; lobby.hidden = !inLobby; intro.hidden = !inIntro;
+    if (!inShop && !inLobby && !inIntro) { stage.dataset.state = next; }
     if (inLobby) lobbyStart(); else lobbyStop();
     back.hidden = next === "home";
     const HINTS = {
@@ -132,13 +130,19 @@
     if (state === "pads") go("zoom");
     else if (state === "shop") go("zoom");
     else if (state === "z890") go("home");
-    else if (state === "lobby") go(lobbyFrom);
+    else if (state === "lobby") go("z890");
     else go("home");
   });
   $("#btnShop").addEventListener("click", () => go("shop"));
-  // 첫 화면의 금성을 누르면 금성상회 설명·이야기(로비) 화면으로
-  const venusEl = document.querySelector(".venus");
-  venusEl.addEventListener("click", () => { if (state === "home") go("lobby"); });
+  // 첫 화면의 금성을 누르면 금성상회 소개 페이지로
+  document.querySelector(".venus").addEventListener("click", () => { if (state === "home") go("intro"); });
+  // 소개 페이지: 섹터 메뉴를 누르면 그 섹터만 보여줘요
+  const introNav = $("#introNav");
+  function showSector(id) {
+    introNav.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.sec === id)));
+    intro.querySelectorAll(".ip").forEach(p => { p.hidden = p.dataset.sec !== id; });
+  }
+  introNav.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showSector(b.dataset.sec); });
   // 로고·사이트명을 누르면 첫 화면으로
   document.querySelectorAll(".brand-home").forEach(el => el.addEventListener("click", e => {
     e.preventDefault();

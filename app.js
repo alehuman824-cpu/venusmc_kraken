@@ -31,6 +31,7 @@
   const stage = $("#stage"), shop = $("#shop"), lobby = $("#lobby"), intro = $("#intro"), discord = $("#discord");
   const svgP = $("#svgPersp"), svgT = $("#svgTop"), svg8 = $("#svg890"), hint = $("#hint");
   let state = "home";
+  let dcFromHeader = false; // 헤더 디스코드 버튼으로 들어왔으면 뒤로가 첫 화면으로
   let padStatus = {};      // 패드 번호 -> {handle, ship, expires_at}
   let statusSkew = 0;      // 서버 시계 - 내 시계
   let pollTimer = null;
@@ -67,7 +68,7 @@
       poly(svgP, SHIP, "hs ship", "청해진(Drake Kraken Privateer)", () => go("zoom"));
     } else if (state === "z890") {
       poly(svg8, SHIP890, "hs ship", "금성 원 선체 · 승무원 안내", () => go("lobby"));
-      poly(svg8, HANGAR890, "hs ship", "격납고 문 · 디스코드 채널 초대", () => go("discord"));
+      poly(svg8, HANGAR890, "hs ship", "격납고 문 · 디스코드 채널 초대", () => { dcFromHeader = false; go("discord"); });
     } else if (state === "zoom") {
       poly(svgP, SHIP, "hs", "몸통 · 상점", () => go("shop"));
       poly(svgP, PAD_REGION, "hs", "패드 · 이착륙 신고", () => go("pads"));
@@ -133,7 +134,8 @@
     if (state === "pads") go("zoom");
     else if (state === "shop") go("zoom");
     else if (state === "z890") go("home");
-    else if (state === "lobby" || state === "discord") go("z890");
+    else if (state === "discord") go(dcFromHeader ? "home" : "z890");
+    else if (state === "lobby") go("z890");
     else go("home");
   }
   // 화면 안쪽 뒤로 버튼 (상단 헤더의 뒤로와 같은 동작)
@@ -141,7 +143,7 @@
   // 홈 버튼: 첫 화면으로 돌아가며 페이지를 새로고침해요
   $("#fabHome").addEventListener("click", () => { go("home"); location.reload(); });
   $("#btnShop").addEventListener("click", () => go("shop"));
-  $("#btnDiscord").addEventListener("click", () => go("discord"));
+  $("#btnDiscord").addEventListener("click", () => { dcFromHeader = true; go("discord"); });
   // 첫 화면의 금성을 누르면 금성상회 소개 페이지로
   document.querySelector(".venus").addEventListener("click", () => { if (state === "home") go("intro"); });
   // 소개 페이지: 섹터 메뉴를 누르면 그 섹터만 보여줘요

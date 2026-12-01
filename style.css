@@ -295,3 +295,4 @@ footer{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;padding:1
   backdrop-filter:blur(3px);letter-spacing:.03em}
 .inback:hover{background:var(--gold);color:#1a1405}
 .inback.inline{position:static;align-self:flex-start;margin:0 0 10px;padding:.35em .8em;font-size:13px;z-index:auto}
+.intro > .inback.inline{margin:14px 0 0 14px}

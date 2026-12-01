@@ -374,22 +374,40 @@
     let i = 0;
     lbTimer = setInterval(() => { lbText.textContent = lbFull.slice(0, ++i); if (i >= lbFull.length) lbFinish(); }, 32);
   }
+  // 대화 기록: 이전/다음 화살표로 넘겨 볼 수 있어요
+  let lbSteps = [], lbPos = 0;
+  const lbPrev = $("#lobbyPrev"), lbNext = $("#lobbyNext");
+  function lbSetWho(who) {
+    const solo = !!who;
+    $("#lobbyCrew").classList.toggle("solo", solo);
+    $("#lmMale").classList.toggle("keep", who === "male");
+    $("#lmMale").classList.toggle("gone", who === "female");
+    $("#lmFemale").classList.toggle("keep", who === "female");
+    $("#lmFemale").classList.toggle("gone", who === "male");
+    $("#lobbyChoices").classList.toggle("hide", solo);
+  }
+  function lbShow(animate) {
+    const key = lbSteps[lbPos], isWho = key !== "greet";
+    lbSetWho(isWho ? key : null);
+    lbPrev.disabled = lbPos === 0;
+    lbNext.disabled = lbPos >= lbSteps.length - 1;
+    if (animate) { lbSay(LOBBY_SCRIPT[key], isWho ? () => lbMore.classList.add("show") : null); return; }
+    clearInterval(lbTimer); lbTyping = false; lbDone = null;
+    lbName.textContent = LOBBY_SCRIPT[key].name; lbFull = LOBBY_SCRIPT[key].text; lbText.textContent = lbFull;
+    lbMore.classList.toggle("show", isWho);
+  }
   function lobbyStart() {
-    $("#lobbyCrew").classList.remove("solo");
     ["#lmMale", "#lmFemale"].forEach(s => $(s).classList.remove("keep", "gone"));
-    $("#lobbyChoices").classList.remove("hide");
-    lbSay(LOBBY_SCRIPT.greet);
+    lbSteps = ["greet"]; lbPos = 0; lbShow(true);
   }
   function lobbyStop() { clearInterval(lbTimer); lbTyping = false; }
   $(".lobby-dialog").addEventListener("click", e => { if (lbTyping && !e.target.closest("button")) lbFinish(); });
+  lbPrev.addEventListener("click", () => { if (lbPos > 0) { lbPos--; lbShow(false); } });
+  lbNext.addEventListener("click", () => { if (lbPos < lbSteps.length - 1) { lbPos++; lbShow(false); } });
   $("#lobbyChoices").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    const who = b.dataset.who;
-    $("#lobbyChoices").classList.add("hide");
-    $("#lobbyCrew").classList.add("solo");
-    $(who === "male" ? "#lmMale" : "#lmFemale").classList.add("keep");
-    $(who === "male" ? "#lmFemale" : "#lmMale").classList.add("gone");
-    lbSay(LOBBY_SCRIPT[who], () => lbMore.classList.add("show"));
+    lbSteps = lbSteps.slice(0, lbPos + 1); lbSteps.push(b.dataset.who); lbPos++;
+    lbShow(true);
   });
 
   go("home");

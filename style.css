@@ -217,7 +217,12 @@ body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #
 .lobby-text{max-width:68%;font-size:clamp(13px,2.6cqh,26px);line-height:1.7;white-space:pre-line;padding-top:.6cqh;color:#f4efe6}
 .lobby-more{position:absolute;left:2.4cqw;bottom:1.6cqh;font-size:clamp(10px,1.6cqh,15px);color:rgba(231,211,174,.75);opacity:0;transition:opacity .5s}
 .lobby-more.show{opacity:1}
-.lobby-choices{position:absolute;right:1.6cqw;bottom:1.4cqh;display:flex;gap:.9cqw}
+.lobby-nav{position:absolute;right:1.6cqw;bottom:1.4cqh;display:flex;gap:.7cqw}
+.lobby-nav button{width:4.4cqh;height:4.4cqh;min-width:26px;min-height:26px;padding:0;display:grid;place-items:center;font-size:clamp(10px,1.8cqh,16px);
+  color:#f4efe6;background:rgba(29,35,55,.85);border:1px solid #b69a75;border-radius:2px;transition:background .2s,color .2s,opacity .2s}
+.lobby-nav button:hover:not(:disabled){background:#b69a75;color:#1d2337}
+.lobby-nav button:disabled{opacity:.3;cursor:default}
+.lobby-choices{position:absolute;right:1.6cqw;bottom:7cqh;display:flex;gap:.9cqw}
 .lobby-choices.hide{display:none}
 .lobby-choices button{font-size:clamp(11px,1.9cqh,18px);color:#f4efe6;background:rgba(29,35,55,.85);border:1px solid #b69a75;
   border-radius:2px;padding:.8cqh 1.3cqw;letter-spacing:.03em;transition:background .2s,color .2s}
@@ -227,7 +232,8 @@ body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #
   .lobby-crew{right:-30cqw;height:110cqh;bottom:-34cqh}
   .lobby-text{max-width:100%}
   .lobby-dialog{height:34cqh}
-  .lobby-choices{gap:2cqw}.lobby-choices button{padding:.8cqh 3cqw}
+  .lobby-choices{gap:2cqw;bottom:9cqh}.lobby-choices button{padding:.8cqh 3cqw}
+  .lobby-nav{gap:2cqw;right:3cqw}
 }
 
 /* ---------- 금성상회 소개 페이지 ---------- */

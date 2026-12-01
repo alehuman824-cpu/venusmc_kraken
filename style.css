@@ -31,19 +31,24 @@ main{padding:10px 10px 0}
 .space{inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .stage[data-state="zoom"] .space{transform:scale(1.06)}
 .stage[data-state="pads"] .space{transform:scale(1.14)}
-/* 금성: 왼쪽 아래 모서리에서 떠오르는 모습 */
-.venus{width:22%;left:0;top:70%;filter:drop-shadow(0 0 18px rgba(255,235,200,.18));
+.stage[data-state="z890"] .space{transform:scale(1.08)}
+/* 금성: 오른쪽 위, 작게 */
+.venus{width:12%;left:85%;top:3%;filter:drop-shadow(0 0 14px rgba(255,235,200,.18));
   transition:transform 1.1s var(--ease),opacity .8s;pointer-events:none}
-.stage[data-state="zoom"] .venus{transform:translate(-12%,16%) scale(1.1);opacity:.5}
-.stage[data-state="pads"] .venus{transform:translate(-14%,16%) scale(1.15);opacity:0}
+.stage[data-state="zoom"] .venus{transform:translate(60%,-40%) scale(1.1);opacity:.25}
+.stage[data-state="pads"] .venus{transform:translate(16%,-16%) scale(1.15);opacity:0}
+.stage[data-state="z890"] .venus{transform:translate(8%,-8%) scale(1.1);opacity:.55}
 
-/* 금성 원(890 점프): 첫 화면 오른쪽 아래. 크라켄을 누르면 오른쪽 아래로 빠져요 */
-.s890{width:39.5%;left:53.9%;top:41.1%;filter:drop-shadow(0 18px 36px rgba(0,0,0,.65));
-  transition:transform 1.1s var(--ease),opacity .8s;pointer-events:none}
-.stage[data-state="zoom"] .s890{transform:translate(18%,22%) scale(1.12);opacity:0}
-.stage[data-state="pads"] .s890{transform:translate(22%,26%) scale(1.2);opacity:0}
+/* 금성 원(890 점프): 첫 화면 오른쪽 아래. 크라켄을 누르면 빠지고, 890을 누르면 한가운데로 확대 */
+#w890{transform-origin:73.65% 61.75%}
+.box890{position:absolute;left:53.9%;top:41.1%;width:39.5%}
+.world .box890 img{position:static;display:block;width:100%;height:auto;
+  filter:drop-shadow(0 18px 36px rgba(0,0,0,.65))}
+.stage[data-state="zoom"] #w890{transform:translate(18%,22%) scale(1.12);opacity:0;pointer-events:none}
+.stage[data-state="pads"] #w890{transform:translate(22%,26%) scale(1.2);opacity:0;pointer-events:none}
+.stage[data-state="z890"] #w890{transform:translate(-23.65%,-11.75%) scale(1.9)}
 
-.world{position:absolute;inset:0;transform-origin:50% 50%;
+.world{position:absolute;inset:0;transform-origin:50% 50%;pointer-events:none;
   transition:transform 1.1s var(--ease),opacity .7s ease}
 .world img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
   pointer-events:none;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6))}
@@ -53,12 +58,13 @@ main{padding:10px 10px 0}
 #wPersp{transform:translate(-15.3%,-9.4%) scale(.665)}
 .stage[data-state="zoom"] #wPersp{transform:translate(0,0) scale(1.02)}
 .stage[data-state="pads"] #wPersp{transform:scale(1.2);opacity:0;pointer-events:none}
-.stage[data-state="home"] #wTop,.stage[data-state="zoom"] #wTop{opacity:0;pointer-events:none;transform:scale(.92)}
+.stage[data-state="z890"] #wPersp{transform:translate(-30%,-12%) scale(.5);opacity:0;pointer-events:none}
+.stage[data-state="home"] #wTop,.stage[data-state="zoom"] #wTop,.stage[data-state="z890"] #wTop{opacity:0;pointer-events:none;transform:scale(.92)}
 .stage[data-state="pads"] #wTop{opacity:1;transform:scale(1)}
 .stage:not([data-state="pads"]) #svgTop{pointer-events:none}
 
 /* 핫스팟: 눈에 안 보이게, 누르기만 가능 */
-.hs{fill:transparent;stroke:none;cursor:pointer;outline:none}
+.hs{fill:transparent;stroke:none;cursor:pointer;outline:none;pointer-events:auto}
 .hs.busy{fill:rgba(224,82,82,.30);stroke:#e05252;stroke-width:4;stroke-linejoin:round}
 #svgTop .hs-busy{fill:#ff9a9a;font-size:32px;font-weight:800;pointer-events:none;paint-order:stroke;stroke:#10151f;stroke-width:8px;stroke-linejoin:round;text-anchor:middle}
 #svgTop .hs-label{fill:#f0d58a;font-size:64px;font-weight:800;pointer-events:none;paint-order:stroke;
@@ -67,6 +73,12 @@ main{padding:10px 10px 0}
 /* 소형 패드는 작아서 글자도 작게 */
 #svgTop .hs-label.s{font-size:44px;stroke-width:8px}
 #svgTop .hs-busy.s{font-size:22px;stroke-width:5px}
+
+/* 확대 후 안내 문구 */
+.hint{max-width:1500px;margin:10px auto 0;padding:10px 14px;text-align:center;font-size:14px;
+  color:var(--ink);background:var(--navy2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px}
+.hint[hidden]{display:none}
+.hint b{color:var(--gold2)}
 
 /* 상점 */
 .shop{max-width:1500px;margin:0 auto;aspect-ratio:2576/1449;display:grid;place-content:center;

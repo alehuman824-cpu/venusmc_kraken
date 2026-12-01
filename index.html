@@ -27,7 +27,14 @@
   <div class="stage" id="stage" data-state="home">
     <img class="layer space" src="img/space.jpg" alt="">
     <img class="layer venus" src="img/venus.webp" alt="금성">
-    <img class="layer s890" src="img/890.webp" alt="금성 원 (Origin 890 Jump)">
+
+    <!-- 금성 원(890 점프) -->
+    <div class="world" id="w890">
+      <div class="box890">
+        <img src="img/890.webp" alt="금성 원 (Origin 890 Jump)">
+        <svg id="svg890" viewBox="0 0 1088 640" preserveAspectRatio="none"></svg>
+      </div>
+    </div>
 
     <!-- 사선 뷰 -->
     <div class="world" id="wPersp">
@@ -42,6 +49,9 @@
     </div>
 
   </div>
+
+  <!-- 확대 후 안내 -->
+  <p class="hint" id="hint" hidden></p>
 
   <!-- 상점 페이지 -->
   <section class="shop" id="shop" hidden>

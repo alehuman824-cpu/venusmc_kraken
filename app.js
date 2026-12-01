@@ -27,7 +27,7 @@
   const HULL_TOP = "1473,395 1559,382 1868,258 1963,249 1980,387 2401,430 2427,533 2530,567 2527,825 2427,834 2401,928 1980,928 1963,1134 1894,1134 1877,1014 1825,808 1585,808 1473,567";
   const S_TEXT_MAX = 150; // 소형 패드 안에서 "사용중(핸들)"이 차지할 최대 가로 길이
 
-  const stage = $("#stage"), shop = $("#shop"), back = $("#btnBack");
+  const stage = $("#stage"), shop = $("#shop"), lobby = $("#lobby"), back = $("#btnBack");
   const svgP = $("#svgPersp"), svgT = $("#svgTop"), svg8 = $("#svg890"), hint = $("#hint");
   let state = "home";
   let padStatus = {};      // 패드 번호 -> {handle, ship, expires_at}
@@ -64,6 +64,8 @@
     if (state === "home") {
       poly(svg8, SHIP890, "hs ship", "금성 원 (890 JUMP)", () => go("z890"));
       poly(svgP, SHIP, "hs ship", "크라켄 프라이베이티어", () => go("zoom"));
+    } else if (state === "z890") {
+      poly(svg8, SHIP890, "hs ship", "금성 원 선체 · 금성상회와 금성 원 설명", () => go("lobby"));
     } else if (state === "zoom") {
       poly(svgP, SHIP, "hs", "몸통 · 상점", () => go("shop"));
       poly(svgP, PAD_REGION, "hs", "패드 · 이착륙 신고", () => go("pads"));
@@ -106,14 +108,15 @@
 
   function go(next) {
     state = next;
-    const inShop = next === "shop";
-    stage.hidden = inShop; shop.hidden = !inShop;
-    if (!inShop) { stage.dataset.state = next; }
+    const inShop = next === "shop", inLobby = next === "lobby";
+    stage.hidden = inShop || inLobby; shop.hidden = !inShop; lobby.hidden = !inLobby;
+    if (!inShop && !inLobby) { stage.dataset.state = next; }
+    if (inLobby) lobbyStart(); else lobbyStop();
     back.hidden = next === "home";
     const HINTS = {
       zoom: "<b>패드</b>를 누르면 착륙·이륙 요청, <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.",
       pads: "<b>패드 번호</b>를 누르면 착륙·이륙 요청, 오른쪽 <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.",
-      z890: "<b>금성 원(890 JUMP)</b> — 디스코드 채널에 입장해서 교류 활동을 함께해요."
+      z890: "<b>금성 원(890 JUMP)</b> 선체를 누르면 금성상회와 금성 원에 대해 설명해 드려요."
     };
     hint.hidden = !HINTS[next];
     if (HINTS[next]) hint.innerHTML = HINTS[next];
@@ -127,6 +130,7 @@
     if (state === "pads") go("zoom");
     else if (state === "shop") go("zoom");
     else if (state === "z890") go("home");
+    else if (state === "lobby") go("z890");
     else go("home");
   });
   $("#btnShop").addEventListener("click", () => go("shop"));
@@ -318,6 +322,44 @@
   }
   enableDrag(shopList);
   enableDrag(noticeList);
+
+  // ---------- 금성 원 로비 (승무원 대화) ----------
+  // 대사는 여기서 고쳐요. 선택 뒤 이어지는 대화는 구현 예정이에요.
+  const LOBBY_SCRIPT = {
+    greet:  { name: "승무원", text: "어서 오세요. 금성상회 민준의 금성 원에 오신 것을 환영합니다." },
+    male:   { name: "연오", text: "저는 금성 원의 승무원 연오입니다.\n금성 원은 오리진사에서 제작한 캐피털급 함선 890 JUMP이며,\n내부와 금성상회에 대해 설명해 드리겠습니다." },
+    female: { name: "세오", text: "저는 금성 원의 승무원 세오입니다.\n금성 원은 오리진사에서 제작한 캐피털급 함선 890 JUMP이며,\n내부와 금성상회에 대해 설명해 드리겠습니다." }
+  };
+  const lbText = $("#lobbyText"), lbName = $("#lobbyName"), lbMore = $("#lobbyMore");
+  let lbTimer = null, lbFull = "", lbTyping = false, lbDone = null;
+  function lbFinish() {
+    clearInterval(lbTimer); lbText.textContent = lbFull; lbTyping = false;
+    if (lbDone) lbDone();
+  }
+  function lbSay(entry, done) {
+    clearInterval(lbTimer);
+    lbName.textContent = entry.name; lbFull = entry.text; lbDone = done || null;
+    lbText.textContent = ""; lbTyping = true; lbMore.classList.remove("show");
+    let i = 0;
+    lbTimer = setInterval(() => { lbText.textContent = lbFull.slice(0, ++i); if (i >= lbFull.length) lbFinish(); }, 32);
+  }
+  function lobbyStart() {
+    $("#lobbyCrew").classList.remove("solo");
+    ["#lmMale", "#lmFemale"].forEach(s => $(s).classList.remove("keep", "gone"));
+    $("#lobbyChoices").classList.remove("hide");
+    lbSay(LOBBY_SCRIPT.greet);
+  }
+  function lobbyStop() { clearInterval(lbTimer); lbTyping = false; }
+  $(".lobby-dialog").addEventListener("click", e => { if (lbTyping && !e.target.closest("button")) lbFinish(); });
+  $("#lobbyChoices").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const who = b.dataset.who;
+    $("#lobbyChoices").classList.add("hide");
+    $("#lobbyCrew").classList.add("solo");
+    $(who === "male" ? "#lmMale" : "#lmFemale").classList.add("keep");
+    $(who === "male" ? "#lmFemale" : "#lmMale").classList.add("gone");
+    lbSay(LOBBY_SCRIPT[who], () => lbMore.classList.add("show"));
+  });
 
   go("home");
 })();

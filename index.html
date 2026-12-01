@@ -53,6 +53,26 @@
   <!-- 확대 후 안내 -->
   <p class="hint" id="hint" hidden></p>
 
+  <!-- 금성 원 로비 (890 선체를 누르면 넘어와요) -->
+  <section class="lobby" id="lobby" data-who="" hidden>
+    <div class="lobby-in">
+      <img class="lobby-bg" src="img/lobby_bg.webp" alt="금성 원 로비">
+      <div class="lobby-crew" id="lobbyCrew">
+        <div class="lm male" id="lmMale"><img src="img/crew_male.webp" alt="연오 (남성 승무원)"></div>
+        <div class="lm female" id="lmFemale"><img src="img/crew_female.webp" alt="세오 (여성 승무원)"></div>
+      </div>
+      <div class="lobby-dialog">
+        <div class="lobby-name" id="lobbyName">승무원</div>
+        <div class="lobby-text" id="lobbyText"></div>
+        <div class="lobby-more" id="lobbyMore">▼ 이후 대화는 구현 예정이에요</div>
+        <div class="lobby-choices" id="lobbyChoices">
+          <button type="button" data-who="male">남성 승무원&gt;</button>
+          <button type="button" data-who="female">여성 승무원&gt;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 상점 페이지 -->
   <section class="shop" id="shop" hidden>
     <div class="shop-grid">

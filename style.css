@@ -223,7 +223,7 @@ body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #
   color:#f4efe6;background:rgba(29,35,55,.85);border:1px solid #b69a75;border-radius:2px;transition:background .2s,color .2s,opacity .2s}
 .lobby-nav button:hover:not(:disabled){background:#b69a75;color:#1d2337}
 .lobby-nav button:disabled{opacity:.3;cursor:default}
-.lobby-choices{position:absolute;right:1.6cqw;bottom:7cqh;display:flex;gap:.9cqw}
+.lobby-choices{position:absolute;right:1.6cqw;bottom:1.4cqh;height:max(4.4cqh,26px);align-items:center;display:flex;gap:.9cqw}
 .lobby-choices.hide{display:none}
 .lobby-choices button{font-size:clamp(11px,1.9cqh,18px);color:#f4efe6;background:rgba(29,35,55,.85);border:1px solid #b69a75;
   border-radius:2px;padding:.8cqh 1.3cqw;letter-spacing:.03em;transition:background .2s,color .2s}
@@ -233,7 +233,7 @@ body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #
   .lobby-crew{right:-30cqw;height:110cqh;bottom:-34cqh}
   .lobby-text{max-width:100%}
   .lobby-dialog{height:34cqh}
-  .lobby-choices{gap:2cqw;bottom:9cqh}.lobby-choices button{padding:.8cqh 3cqw}
+  .lobby-choices{gap:2cqw;right:3cqw}.lobby-choices button{padding:.8cqh 3cqw}
   .lobby-nav{gap:2cqw;right:3cqw}
 }
 

@@ -30,6 +30,7 @@
   const stage = $("#stage"), shop = $("#shop"), lobby = $("#lobby"), back = $("#btnBack");
   const svgP = $("#svgPersp"), svgT = $("#svgTop"), svg8 = $("#svg890"), hint = $("#hint");
   let state = "home";
+  let lobbyFrom = "z890"; // 로비에서 뒤로 갈 곳 (금성에서 왔으면 첫 화면)
   let padStatus = {};      // 패드 번호 -> {handle, ship, expires_at}
   let statusSkew = 0;      // 서버 시계 - 내 시계
   let pollTimer = null;
@@ -63,7 +64,7 @@
     svg8.innerHTML = "";
     if (state === "home") {
       poly(svg8, SHIP890, "hs ship", "금성 원 (890 JUMP)", () => go("z890"));
-      poly(svgP, SHIP, "hs ship", "크라켄 프라이베이티어", () => go("zoom"));
+      poly(svgP, SHIP, "hs ship", "청해진(Drake Kraken Privateer)", () => go("zoom"));
     } else if (state === "z890") {
       poly(svg8, SHIP890, "hs ship", "금성 원 선체 · 금성상회와 금성 원 설명", () => go("lobby"));
     } else if (state === "zoom") {
@@ -107,6 +108,7 @@
   const minLeft = (b) => Math.max(1, Math.ceil((b.expires_at - (Date.now() + statusSkew)) / 60000));
 
   function go(next) {
+    if (next === "lobby" && state !== "lobby") lobbyFrom = state === "home" ? "home" : "z890";
     state = next;
     const inShop = next === "shop", inLobby = next === "lobby";
     stage.hidden = inShop || inLobby; shop.hidden = !inShop; lobby.hidden = !inLobby;
@@ -130,10 +132,13 @@
     if (state === "pads") go("zoom");
     else if (state === "shop") go("zoom");
     else if (state === "z890") go("home");
-    else if (state === "lobby") go("z890");
+    else if (state === "lobby") go(lobbyFrom);
     else go("home");
   });
   $("#btnShop").addEventListener("click", () => go("shop"));
+  // 첫 화면의 금성을 누르면 금성상회 설명·이야기(로비) 화면으로
+  const venusEl = document.querySelector(".venus");
+  venusEl.addEventListener("click", () => { if (state === "home") go("lobby"); });
   // 로고·사이트명을 누르면 첫 화면으로
   document.querySelectorAll(".brand-home").forEach(el => el.addEventListener("click", e => {
     e.preventDefault();

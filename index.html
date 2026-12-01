@@ -55,8 +55,28 @@
 
   <!-- 상점 페이지 -->
   <section class="shop" id="shop" hidden>
-    <h2>상점 페이지</h2>
-    <p>준비 중이에요.</p>
+    <div class="shop-grid">
+      <section class="sp sp-about">
+        <h2>포구 상점이란?</h2>
+        <div class="sp-scroll">
+          <p class="lead">청해진(Drake Kraken Privateer)에 입점한 상점들이 모여 있는 포구예요. 패드에 착륙한 뒤 선체 안쪽 상점가에서 필요한 물건을 사고팔 수 있어요.</p>
+          <ol class="steps">
+            <li><span>1</span>패드를 눌러 착륙을 요청해요</li>
+            <li><span>2</span>오른쪽 상점 칸에서 둘러볼 상점을 골라요</li>
+            <li><span>3</span>거래가 끝나면 이륙을 신고해요</li>
+          </ol>
+          <p class="fine">시세와 품목은 상점 주인이 직접 입력해요. 실제 인게임 가격과 다를 수 있어요.</p>
+        </div>
+      </section>
+      <section class="sp sp-notice">
+        <h2>공지사항</h2>
+        <div class="sp-scroll drag" id="noticeList"></div>
+      </section>
+      <section class="sp sp-shops">
+        <div class="sp-head"><h2>입점 상점</h2><span id="shopHint">칸을 누르거나 위아래로 끌어서 둘러보세요</span></div>
+        <div class="sp-scroll drag" id="shopList"></div>
+      </section>
+    </div>
   </section>
 </main>
 

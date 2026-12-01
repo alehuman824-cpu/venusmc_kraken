@@ -116,6 +116,7 @@
     if (HINTS[next]) hint.innerHTML = HINTS[next];
     buildPersp();
     if (next === "pads") { buildTop(); startPolling(); } else stopPolling();
+    if (next === "shop") loadMarket();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -235,6 +236,76 @@
     }
   }
   $("#btnLoc").addEventListener("click", openLoc);
+
+  // ---------- 포구 상점 ----------
+  const noticeList = $("#noticeList"), shopList = $("#shopList");
+  let market = null;
+
+  function renderMarket() {
+    noticeList.innerHTML = (market.notices || []).map(n => `
+      <div class="notice">
+        <span class="ntag ${esc(n.kind || "")}">${esc(n.tag)}</span>
+        <div class="nb"><div class="nt">${esc(n.title)}</div><div class="nx">${esc(n.body)}</div></div>
+        <span class="nd">${esc(n.date)}</span>
+      </div>`).join("");
+    shopList.innerHTML = `<div class="shop-cards">` + (market.shops || []).map(s => `
+      <button class="scard ${esc(s.status || "")}" data-id="${esc(s.id)}">
+        <span class="k">${esc(s.kind)}${s.status === "private" ? `<em class="badge">프라이빗</em>` : ""}</span>
+        <span class="n">${esc(s.name)}</span>
+        ${s.status === "pending"
+          ? `<span><span class="p">입점 대기 중</span></span>`
+          : `<span><span class="i">대표 품목 · ${esc(s.item)}</span><span class="p">${esc(s.price)}</span></span>`}
+      </button>`).join("") + `</div>`;
+    const h = document.querySelector(".sp-shops h2");
+    if (market.sample && h && !h.querySelector(".chip")) h.insertAdjacentHTML("beforeend", `<span class="chip">예시 데이터</span>`);
+  }
+  async function loadMarket() {
+    if (market) return;
+    try {
+      market = await (await fetch("data/market.json", { cache: "no-cache" })).json();
+      renderMarket();
+    } catch (_) {
+      shopList.innerHTML = `<p class="msg err">상점 정보를 불러오지 못했어요.</p>`;
+    }
+  }
+  function openShop(id) {
+    const s = (market && market.shops || []).find(x => String(x.id) === String(id));
+    if (!s) return;
+    if (s.status === "pending" || s.status === "private") {
+      open(`<div class="sd-kind">${esc(s.kind)}</div><h2>${esc(s.name)}</h2>
+        <p class="sub">${s.status === "pending" ? "입점 대기 중이에요. 입점이 확정되면 품목과 가격이 이곳에 공개돼요." : "프라이빗 상점이에요. 초대받은 분만 이용할 수 있어요."}</p>`);
+      return;
+    }
+    open(`<div class="sd-kind">${esc(s.kind)}</div>
+      <h2>${esc(s.name)}</h2>
+      <p class="sub">${esc(s.note)}</p>
+      <div class="sd-table"><div><span>품목</span><span>가격 (aUEC)</span></div>
+        ${(s.items || []).map(it => `<div><span>${esc(it.n)}</span><b>${esc(it.p)}</b></div>`).join("")}</div>
+      <p class="sub">${esc(s.hours)}</p>`);
+  }
+  shopList.addEventListener("click", e => {
+    const b = e.target.closest(".scard");
+    if (b) openShop(b.dataset.id);
+  });
+
+  // 마우스로 끌어서 스크롤 (터치는 기본 스크롤을 써요). 5px 넘게 움직이면 드래그, 아니면 클릭이에요.
+  function enableDrag(el) {
+    let down = false, moved = false, sy = 0, st = 0;
+    el.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true; moved = false; sy = e.clientY; st = el.scrollTop;
+    });
+    window.addEventListener("pointermove", e => {
+      if (!down) return;
+      const dy = e.clientY - sy;
+      if (!moved && Math.abs(dy) > 5) { moved = true; el.classList.add("dragging"); }
+      if (moved) el.scrollTop = st - dy;
+    });
+    window.addEventListener("pointerup", () => { down = false; el.classList.remove("dragging"); });
+    el.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  }
+  enableDrag(shopList);
+  enableDrag(noticeList);
 
   go("home");
 })();

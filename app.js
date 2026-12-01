@@ -8,6 +8,7 @@
   // 사선 뷰: viewBox 1200 x 675
   const SHIP = "105,580 240,500 322,444 248,414 208,400 202,335 215,300 240,340 305,296 380,245 405,242 460,190 490,195 545,188 600,195 630,215 700,140 830,88 930,58 1020,32 1055,45 1105,95 1100,140 1085,215 1040,255 1015,300 960,320 850,335 745,425 665,470 600,490 590,560 548,605 520,590 430,570 330,585 240,605 180,607";
   // 890 점프: viewBox 1088 x 640 (890.webp 윤곽)
+  const HANGAR890 = "213,441 308,341 345,336 442,396 444,413 330,452 250,469";
   const SHIP890 = "1087,169 1082,162 1070,160 1057,149 1039,146 1035,116 952,101 951,54 947,46 879,6 857,0 807,0 798,5 748,9 719,19 655,53 601,92 562,129 533,171 417,184 403,190 400,203 390,213 374,219 254,343 226,384 162,444 141,468 140,482 127,486 124,498 98,508 94,518 73,536 14,537 0,551 7,607 14,612 140,639 162,639 344,572 370,556 644,437 809,388 900,344 973,292 1044,228 1087,176";
   const PAD_REGION = "222,352 312,290 398,240 488,192 598,188 630,228 575,268 700,232 830,204 860,206 860,300 745,428 602,460 360,470 322,438 350,420 300,418";
 
@@ -27,7 +28,7 @@
   const HULL_TOP = "1473,395 1559,382 1868,258 1963,249 1980,387 2401,430 2427,533 2530,567 2527,825 2427,834 2401,928 1980,928 1963,1134 1894,1134 1877,1014 1825,808 1585,808 1473,567";
   const S_TEXT_MAX = 150; // 소형 패드 안에서 "사용중(핸들)"이 차지할 최대 가로 길이
 
-  const stage = $("#stage"), shop = $("#shop"), lobby = $("#lobby"), intro = $("#intro"), back = $("#btnBack");
+  const stage = $("#stage"), shop = $("#shop"), lobby = $("#lobby"), intro = $("#intro"), discord = $("#discord"), back = $("#btnBack");
   const svgP = $("#svgPersp"), svgT = $("#svgTop"), svg8 = $("#svg890"), hint = $("#hint");
   let state = "home";
   let padStatus = {};      // 패드 번호 -> {handle, ship, expires_at}
@@ -65,7 +66,8 @@
       poly(svg8, SHIP890, "hs ship", "금성 원 (890 JUMP)", () => go("z890"));
       poly(svgP, SHIP, "hs ship", "청해진(Drake Kraken Privateer)", () => go("zoom"));
     } else if (state === "z890") {
-      poly(svg8, SHIP890, "hs ship", "금성 원 선체 · 금성상회와 금성 원 설명", () => go("lobby"));
+      poly(svg8, SHIP890, "hs ship", "금성 원 선체 · 승무원 안내", () => go("lobby"));
+      poly(svg8, HANGAR890, "hs ship", "격납고 문 · 디스코드 채널 초대", () => go("discord"));
     } else if (state === "zoom") {
       poly(svgP, SHIP, "hs", "몸통 · 상점", () => go("shop"));
       poly(svgP, PAD_REGION, "hs", "패드 · 이착륙 신고", () => go("pads"));
@@ -108,17 +110,17 @@
 
   function go(next) {
     state = next;
-    const inShop = next === "shop", inLobby = next === "lobby", inIntro = next === "intro";
-    stage.hidden = inShop || inLobby || inIntro; shop.hidden = !inShop; lobby.hidden = !inLobby; intro.hidden = !inIntro;
-    if (!inShop && !inLobby && !inIntro) { stage.dataset.state = next; }
+    const inShop = next === "shop", inLobby = next === "lobby", inIntro = next === "intro", inDiscord = next === "discord";
+    stage.hidden = inShop || inLobby || inIntro || inDiscord; shop.hidden = !inShop; lobby.hidden = !inLobby; intro.hidden = !inIntro; discord.hidden = !inDiscord;
+    if (!inShop && !inLobby && !inIntro && !inDiscord) { stage.dataset.state = next; }
     if (inLobby) lobbyStart(); else lobbyStop();
     back.hidden = next === "home";
     inBacks.forEach(b => { b.hidden = next === "home"; });
     const HINTS = {
-      home: "<b>청해진(Drake Kraken Privateer)</b>은 착륙 신청과 포구 상점, <b>금성 원(890 JUMP)</b>은 금성 원 로비, <b>금성</b>은 금성상회 소개 페이지로 이어져요.",
+      home: "<b>청해진(Drake Kraken Privateer)</b>은 착륙 신청과 포구 상점, <b>금성 원(890 JUMP)</b>은 디스코드 초대와 승무원 안내, <b>금성</b>은 금성상회 소개 페이지로 이어져요.",
       zoom: "<b>패드</b>를 누르면 착륙·이륙 요청, <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.",
       pads: "<b>패드 번호</b>를 누르면 착륙·이륙 요청, 오른쪽 <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.",
-      z890: "<b>금성 원(890 JUMP)</b> 선체를 누르면 금성상회와 금성 원에 대해 설명해 드려요."
+      z890: "왼쪽 <b>격납고 문</b>을 누르면 디스코드 채널 초대 링크로 이동하거나 복사할 수 있고, <b>선체</b>를 누르면 승무원 안내 페이지로 넘어가요."
     };
     hint.hidden = !HINTS[next];
     if (HINTS[next]) hint.innerHTML = HINTS[next];
@@ -132,7 +134,7 @@
     if (state === "pads") go("zoom");
     else if (state === "shop") go("zoom");
     else if (state === "z890") go("home");
-    else if (state === "lobby") go("z890");
+    else if (state === "lobby" || state === "discord") go("z890");
     else go("home");
   }
   back.addEventListener("click", goBack);
@@ -377,4 +379,28 @@
   });
 
   go("home");
+})();
+
+// ---------- 디스코드 초대 페이지 ----------
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const link = (window.CONFIG && window.CONFIG.DISCORD_INVITE) || "";
+  const url = $("#dcUrl"), join = $("#dcJoin"), copy = $("#dcCopy"), note = $("#dcNote");
+  if (!url) return;
+  if (!link) {
+    url.textContent = "초대 링크를 준비 중이에요";
+    join.disabled = true; copy.disabled = true;
+    return;
+  }
+  url.textContent = link;
+  join.addEventListener("click", () => window.open(link, "_blank", "noopener"));
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(link); }
+    catch (_) {
+      const t = document.createElement("textarea"); t.value = link; document.body.appendChild(t); t.select();
+      try { document.execCommand("copy"); } catch (__) {} t.remove();
+    }
+    note.textContent = "초대 링크를 복사했어요. 디스코드에서 붙여넣어 입장해 주세요.";
+    copy.textContent = "복사 완료 ✓"; setTimeout(() => { copy.textContent = "링크 복사"; }, 2000);
+  });
 })();

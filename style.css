@@ -296,3 +296,19 @@ footer{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;padding:1
 .inback:hover{background:var(--gold);color:#1a1405}
 .inback.inline{position:static;align-self:flex-start;margin:0 0 10px;padding:.35em .8em;font-size:13px;z-index:auto}
 .intro > .inback.inline{margin:14px 0 0 14px}
+
+/* 디스코드 초대 페이지 (890 격납고 문) */
+.dc{max-width:1500px;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding:14px 12px 40px}
+.dc[hidden]{display:none}
+.dc > .inback.inline{margin:0 0 10px}
+.dc-card{width:min(620px,100%);padding:30px 26px;text-align:center;background:var(--navy);border:1px solid var(--gold);border-radius:14px}
+.dc-mark{width:64px;height:64px}
+.dc-card h2{margin:10px 0 4px;color:var(--gold2);font-size:22px}
+.dc-sub{margin:0 0 14px;color:var(--mute);font-size:13px}
+.dc-lead{margin:0 0 18px;line-height:1.7;font-size:14.5px}
+.dc-url{padding:12px 14px;margin-bottom:16px;background:var(--navy2);border:1px dashed var(--line);border-radius:8px;
+  color:var(--gold2);font-size:14px;word-break:break-all;user-select:all}
+.dc-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.dc-btns button{padding:.7em 1.4em;font-size:15px;border-radius:8px;cursor:pointer}
+.dc-btns button:disabled{opacity:.45;cursor:not-allowed}
+.dc-note{margin:14px 0 0;color:var(--mute);font-size:12.5px}

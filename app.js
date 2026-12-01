@@ -208,10 +208,10 @@
     return `${Math.floor(m / 1440)}일 전`;
   }
   async function openLoc() {
-    open(`<h2>크라켄 프라이베이티어 위치</h2><p class="sub">불러오는 중…</p>`);
+    open(`<h2>청해진 위치</h2><p class="sub">불러오는 중…</p>`);
     try {
       const d = await (await fetch("data/location.json", { cache: "no-cache" })).json();
-      open(`<h2>크라켄 프라이베이티어 위치</h2>
+      open(`<h2>청해진 위치</h2>
         <div class="loc-card">
           <div class="when">${esc(d.system)} 시스템</div>
           <div class="big">${esc(d.place)}</div>
@@ -219,7 +219,7 @@
         </div>
         <p class="sub" style="margin-top:12px">${esc(d.note)}</p>`);
     } catch (_) {
-      open(`<h2>크라켄 프라이베이티어 위치</h2><p class="msg err">위치 정보를 불러오지 못했어요.</p>`);
+      open(`<h2>청해진 위치</h2><p class="msg err">위치 정보를 불러오지 못했어요.</p>`);
     }
   }
   $("#btnLoc").addEventListener("click", openLoc);

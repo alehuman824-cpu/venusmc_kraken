@@ -218,6 +218,7 @@ body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #
 .lobby-more{position:absolute;left:2.4cqw;bottom:1.6cqh;font-size:clamp(10px,1.6cqh,15px);color:rgba(231,211,174,.75);opacity:0;transition:opacity .5s}
 .lobby-more.show{opacity:1}
 .lobby-nav{position:absolute;right:1.6cqw;bottom:1.4cqh;display:flex;gap:.7cqw}
+.lobby-nav[hidden]{display:none}
 .lobby-nav button{width:4.4cqh;height:4.4cqh;min-width:26px;min-height:26px;padding:0;display:grid;place-items:center;font-size:clamp(10px,1.8cqh,16px);
   color:#f4efe6;background:rgba(29,35,55,.85);border:1px solid #b69a75;border-radius:2px;transition:background .2s,color .2s,opacity .2s}
 .lobby-nav button:hover:not(:disabled){background:#b69a75;color:#1d2337}

@@ -389,6 +389,7 @@
   function lbShow(animate) {
     const key = lbSteps[lbPos], isWho = key !== "greet";
     lbSetWho(isWho ? key : null);
+    lbPrev.parentElement.hidden = lbPos === 0; // 첫 인사말(승무원 선택)에서는 화살표 숨김
     lbPrev.disabled = lbPos === 0;
     lbNext.disabled = lbPos >= lbSteps.length - 1;
     if (animate) { lbSay(LOBBY_SCRIPT[key], isWho ? () => lbMore.classList.add("show") : null); return; }

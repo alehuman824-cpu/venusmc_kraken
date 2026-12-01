@@ -23,6 +23,8 @@
     { id: 5, size: "M", name: "중형 패드 5", pts: "718,668 1005,668 1005,882 718,882",   label: [861, 790] },
     { id: 6, size: "M", name: "중형 패드 6", pts: "1153,788 1437,788 1437,1000 1153,1000", label: [1295, 910] }
   ];
+  // 패드 화면의 오른쪽 선체(엔진·본체): 누르면 포구 상점으로 가요. 패드보다 아래에 깔려 있어서 패드가 먼저 눌려요.
+  const HULL_TOP = "1473,395 1559,382 1868,258 1963,249 1980,387 2401,430 2427,533 2530,567 2527,825 2427,834 2401,928 1980,928 1963,1134 1894,1134 1877,1014 1825,808 1585,808 1473,567";
   const S_TEXT_MAX = 150; // 소형 패드 안에서 "사용중(핸들)"이 차지할 최대 가로 길이
 
   const stage = $("#stage"), shop = $("#shop"), back = $("#btnBack");
@@ -69,6 +71,7 @@
   }
   function buildTop() {
     svgT.innerHTML = "";
+    poly(svgT, HULL_TOP, "hs", "선체 · 포구 상점", () => go("shop"));
     PADS.forEach(p => {
       const busy = padStatus[p.id];
       poly(svgT, p.pts, busy ? "hs busy" : "hs", busy ? `${p.name} · 사용중 (${busy.handle})` : p.name, () => openReport(p));
@@ -109,7 +112,7 @@
     back.hidden = next === "home";
     const HINTS = {
       zoom: "<b>패드</b>를 누르면 착륙·이륙 요청, <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.",
-      pads: "<b>패드 번호</b>를 누르면 착륙·이륙 요청을 할 수 있어요.",
+      pads: "<b>패드 번호</b>를 누르면 착륙·이륙 요청, 오른쪽 <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.",
       z890: "<b>금성 원(890 JUMP)</b> — 디스코드 채널에 입장해서 교류 활동을 함께해요."
     };
     hint.hidden = !HINTS[next];

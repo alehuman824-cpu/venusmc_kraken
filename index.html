@@ -26,6 +26,7 @@
 <main>
   <div class="stage" id="stage" data-state="home">
     <img class="layer space" src="img/space.jpg" alt="">
+    <div class="frame" id="frame">
     <img class="layer venus" src="img/venus.webp" alt="금성" title="금성 · 금성상회 소개">
 
     <!-- 금성 원(890 점프) -->
@@ -47,11 +48,9 @@
       <img src="img/top_cut.webp" alt="드레이크 크라켄 프라이베이티어 상단">
       <svg id="svgTop" viewBox="0 0 2576 1449" preserveAspectRatio="xMidYMid meet"></svg>
     </div>
+    </div><!-- /frame -->
 
   </div>
-
-  <!-- 확대 후 안내 -->
-  <p class="hint" id="hint" hidden></p>
 
   <!-- 금성상회 소개 페이지 (첫 화면의 금성을 누르면 열려요). 소개문 1차수정본 그대로, 섹터별로 나눠 보여줘요 -->
   <section class="intro" id="intro" hidden>
@@ -253,9 +252,13 @@
   </section>
 </main>
 
+<div class="dock" id="dock">
+<!-- 확대 후 안내 -->
+<p class="hint" id="hint" hidden></p>
 <footer>
   <span>비공식 팬 사이트 · Star Citizen은 Cloud Imperium Games의 상표입니다. | 해당 사이트는 @MNJN_VENUS_CO 금성상회 민준이 제작, 운영합니다.</span>
 </footer>
+</div>
 
 <div class="modal" id="modal" hidden>
   <div class="sheet" role="dialog" aria-modal="true">

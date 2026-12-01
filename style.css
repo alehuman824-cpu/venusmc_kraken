@@ -24,8 +24,13 @@ button.ghost{background:transparent}
 main{padding:10px 10px 0}
 
 /* ---------- 무대 ---------- */
-.stage{position:relative;max-width:1500px;margin:0 auto;aspect-ratio:2576/1449;
-  border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#04070e}
+/* 첫 화면: 헤더 아래를 꽉 채우는 전체 화면. 배경(우주)은 끝까지 이어지고, 장면(frame)은 비율 유지해 가운데에 둬요 */
+:root{--hdr:72px;--bar:92px}
+.stage{position:relative;width:100%;height:calc(100vh - var(--hdr));height:calc(100dvh - var(--hdr));min-height:380px;
+  overflow:hidden;background:#04070e;display:flex;align-items:center;justify-content:center;padding-bottom:var(--bar)}
+.frame{position:relative;flex:none;aspect-ratio:2576/1449;
+  width:min(100%,calc((100vh - var(--hdr) - var(--bar)) * 2576 / 1449));
+  width:min(100%,calc((100dvh - var(--hdr) - var(--bar)) * 2576 / 1449))}
 .stage[hidden]{display:none}
 .layer{position:absolute;display:block;user-select:none;-webkit-user-drag:none}
 .space{inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
@@ -77,8 +82,8 @@ main{padding:10px 10px 0}
 #svgTop .hs-busy.s{font-size:22px;stroke-width:5px}
 
 /* 확대 후 안내 문구 */
-.hint{max-width:1500px;margin:10px auto 0;padding:10px 14px;text-align:center;font-size:14px;
-  color:var(--ink);background:var(--navy2);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px}
+.hint{max-width:1100px;margin:0 auto;padding:10px 14px;text-align:center;font-size:14px;
+  color:var(--ink);background:rgba(11,20,38,.78);backdrop-filter:blur(3px);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:8px}
 .hint[hidden]{display:none}
 .hint b{color:var(--gold2)}
 
@@ -156,6 +161,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .loc-card .big{font-size:22px;color:var(--gold2);font-weight:800;margin:2px 0}
 .loc-card .when{color:var(--mute);font-size:13px}
 footer{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;padding:14px;color:#5f6c8a;font-size:11px}
+/* 첫 화면·확대 화면에서는 안내문과 푸터가 배경 위에 겹쳐서 보여요 */
+body.on-stage main{padding:0}
+body.on-stage .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 12px;pointer-events:none}
+body.on-stage .dock .hint{pointer-events:auto}
+body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #000,0 0 8px #000}
+@media (max-width:900px){body.on-stage footer{padding-right:12px}:root{--bar:120px}}
 @media (max-width:900px){
   .shop{aspect-ratio:auto;padding:10px}
   .shop-grid{height:auto;grid-template-columns:1fr}

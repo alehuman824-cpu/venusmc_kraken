@@ -109,11 +109,23 @@
   function stopPolling() { clearInterval(pollTimer); pollTimer = null; }
   const minLeft = (b) => Math.max(1, Math.ceil((b.expires_at - (Date.now() + statusSkew)) / 60000));
 
+  // 헤더·하단 안내 높이를 재서 장면 크기에 반영
+  (function sizeVars() {
+    const top = document.querySelector("header.top"), dock = $("#dock"), root = document.documentElement;
+    const upd = () => {
+      if (top) root.style.setProperty("--hdr", top.offsetHeight + "px");
+      if (dock) root.style.setProperty("--bar", (dock.offsetHeight + 8) + "px");
+    };
+    upd(); window.addEventListener("resize", upd);
+    if (window.ResizeObserver) { const ro = new ResizeObserver(upd); if (top) ro.observe(top); if (dock) ro.observe(dock); }
+  })();
+
   function go(next) {
     state = next;
     const inShop = next === "shop", inLobby = next === "lobby", inIntro = next === "intro", inDiscord = next === "discord";
     stage.hidden = inShop || inLobby || inIntro || inDiscord; shop.hidden = !inShop; lobby.hidden = !inLobby; intro.hidden = !inIntro; discord.hidden = !inDiscord;
     if (!inShop && !inLobby && !inIntro && !inDiscord) { stage.dataset.state = next; }
+    document.body.classList.toggle("on-stage", !(inShop || inLobby || inIntro || inDiscord));
     if (inLobby) lobbyStart(); else lobbyStop();
     $("#navfab").hidden = next === "home";
     const HINTS = {

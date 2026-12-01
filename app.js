@@ -28,7 +28,7 @@
   const HULL_TOP = "1473,395 1559,382 1868,258 1963,249 1980,387 2401,430 2427,533 2530,567 2527,825 2427,834 2401,928 1980,928 1963,1134 1894,1134 1877,1014 1825,808 1585,808 1473,567";
   const S_TEXT_MAX = 150; // 소형 패드 안에서 "사용중(핸들)"이 차지할 최대 가로 길이
 
-  const stage = $("#stage"), shop = $("#shop"), lobby = $("#lobby"), intro = $("#intro"), discord = $("#discord"), back = $("#btnBack");
+  const stage = $("#stage"), shop = $("#shop"), lobby = $("#lobby"), intro = $("#intro"), discord = $("#discord");
   const svgP = $("#svgPersp"), svgT = $("#svgTop"), svg8 = $("#svg890"), hint = $("#hint");
   let state = "home";
   let padStatus = {};      // 패드 번호 -> {handle, ship, expires_at}
@@ -114,7 +114,6 @@
     stage.hidden = inShop || inLobby || inIntro || inDiscord; shop.hidden = !inShop; lobby.hidden = !inLobby; intro.hidden = !inIntro; discord.hidden = !inDiscord;
     if (!inShop && !inLobby && !inIntro && !inDiscord) { stage.dataset.state = next; }
     if (inLobby) lobbyStart(); else lobbyStop();
-    back.hidden = next === "home";
     $("#navfab").hidden = next === "home";
     const HINTS = {
       home: "<b>청해진(Drake Kraken Privateer)</b>은 착륙 신청과 포구 상점, <b>금성 원(890 JUMP)</b>은 디스코드 및 890 JUMP 소개, <b>금성</b>은 금성상회 안내를 확인할 수 있어요.",
@@ -137,12 +136,12 @@
     else if (state === "lobby" || state === "discord") go("z890");
     else go("home");
   }
-  back.addEventListener("click", goBack);
   // 화면 안쪽 뒤로 버튼 (상단 헤더의 뒤로와 같은 동작)
   $("#fabBack").addEventListener("click", goBack);
   // 홈 버튼: 첫 화면으로 돌아가며 페이지를 새로고침해요
   $("#fabHome").addEventListener("click", () => { go("home"); location.reload(); });
   $("#btnShop").addEventListener("click", () => go("shop"));
+  $("#btnDiscord").addEventListener("click", () => go("discord"));
   // 첫 화면의 금성을 누르면 금성상회 소개 페이지로
   document.querySelector(".venus").addEventListener("click", () => { if (state === "home") go("intro"); });
   // 소개 페이지: 섹터 메뉴를 누르면 그 섹터만 보여줘요

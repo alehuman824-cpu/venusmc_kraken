@@ -175,3 +175,4 @@ footer{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;padding:1
 .brand-logo{line-height:0}
 .brand-home:hover{opacity:.85}
 .brand-home:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:6px}
+.scard.pending.private{opacity:.85;border-color:#7b6bd6}

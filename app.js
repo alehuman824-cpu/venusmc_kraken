@@ -256,7 +256,7 @@
         <span class="nd">${esc(n.date)}</span>
       </div>`).join("");
     shopList.innerHTML = `<div class="shop-cards">` + (market.shops || []).map(s => `
-      <button class="scard ${esc(s.status || "")}" data-id="${esc(s.id)}">
+      <button class="scard ${esc(s.status || "")}${s.private ? " private" : ""}" data-id="${esc(s.id)}">
         <span class="k">${esc(s.kind)}${s.status === "private" ? `<em class="badge">프라이빗</em>` : ""}</span>
         <span class="n">${esc(s.name)}</span>
         ${s.status === "pending"
@@ -282,7 +282,7 @@
     if (!s) return;
     if (s.status === "pending" || s.status === "private") {
       open(`<div class="sd-kind">${esc(s.kind)}</div><h2>${esc(s.name)}</h2>
-        <p class="sub">${s.status === "pending" ? "입점 대기 중이에요. 입점이 확정되면 품목과 가격이 이곳에 공개돼요. 입점 문의: @MNJN_VENUS_CO" : "프라이빗 상점이에요. 초대받은 분만 이용할 수 있어요."}</p>`);
+        <p class="sub">${s.status === "pending" ? (s.private ? "프라이빗 상점 입점 대기 중이에요. " : "입점 대기 중이에요. ") + "입점이 확정되면 품목과 가격이 이곳에 공개돼요. 입점 문의: @MNJN_VENUS_CO" : "프라이빗 상점이에요. 초대받은 분만 이용할 수 있어요."}</p>`);
       return;
     }
     open(`<div class="sd-kind">${esc(s.kind)}</div>

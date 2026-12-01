@@ -227,7 +227,7 @@
         <div class="loc-card">
           <div class="when">${esc(d.system)} 시스템</div>
           <div class="big">${esc(d.place)}</div>
-          <div class="when">마지막 갱신 ${esc(ago(d.updated))} · ${esc(new Date(d.updated).toLocaleString("ko-KR"))}</div>
+          <div class="when">${d.status ? esc(d.status) : `마지막 갱신 ${esc(ago(d.updated))} · ${esc(new Date(d.updated).toLocaleString("ko-KR"))}`}</div>
         </div>
         <p class="sub" style="margin-top:12px">${esc(d.note)}</p>`);
     } catch (_) {

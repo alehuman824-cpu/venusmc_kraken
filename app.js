@@ -254,7 +254,9 @@
         <span class="n">${esc(s.name)}</span>
         ${s.status === "pending"
           ? `<span><span class="i">입점 문의: @MNJN_VENUS_CO</span><span class="p">입점 대기 중</span></span>`
-          : `<span><span class="i">대표 품목 · ${esc(s.item)}</span><span class="p">${esc(s.price)}</span></span>`}
+          : s.status === "private"
+            ? `<span><span class="i">대표 품목 미공개</span></span>`
+            : `<span><span class="i">대표 품목 · ${esc(s.item)}</span><span class="p">${esc(s.price)}</span></span>`}
       </button>`).join("") + `</div>`;
     const h = document.querySelector(".sp-shops h2");
     if (market.sample && h && !h.querySelector(".chip")) h.insertAdjacentHTML("beforeend", `<span class="chip">예시 데이터</span>`);

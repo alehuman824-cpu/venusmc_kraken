@@ -289,3 +289,9 @@ footer{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;padding:1
 }
 .brand h1 .brand-en{margin-left:8px;font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--gold);vertical-align:middle}
 @media (max-width:640px){.brand h1 .brand-en{display:block;margin:1px 0 0;font-size:10px}}
+/* 화면 안쪽 뒤로 버튼 */
+.inback{position:absolute;left:1.6%;top:2.6%;z-index:20;padding:.5em 1em;font-size:clamp(12px,1.5vw,15px);
+  background:rgba(11,20,38,.78);color:var(--ink);border:1px solid var(--gold);border-radius:8px;
+  backdrop-filter:blur(3px);letter-spacing:.03em}
+.inback:hover{background:var(--gold);color:#1a1405}
+.inback.inline{position:static;align-self:flex-start;margin:0 0 10px;padding:.35em .8em;font-size:13px;z-index:auto}

@@ -113,6 +113,7 @@
     if (!inShop && !inLobby && !inIntro) { stage.dataset.state = next; }
     if (inLobby) lobbyStart(); else lobbyStop();
     back.hidden = next === "home";
+    inBacks.forEach(b => { b.hidden = next === "home"; });
     const HINTS = {
       home: "<b>청해진(Drake Kraken Privateer)</b>은 착륙 신청과 포구 상점, <b>금성 원(890 JUMP)</b>은 금성 원 로비, <b>금성</b>은 금성상회 소개 페이지로 이어져요.",
       zoom: "<b>패드</b>를 누르면 착륙·이륙 요청, <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.",
@@ -127,13 +128,17 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  back.addEventListener("click", () => {
+  function goBack() {
     if (state === "pads") go("zoom");
     else if (state === "shop") go("zoom");
     else if (state === "z890") go("home");
     else if (state === "lobby") go("z890");
     else go("home");
-  });
+  }
+  back.addEventListener("click", goBack);
+  // 화면 안쪽 뒤로 버튼 (상단 헤더의 뒤로와 같은 동작)
+  const inBacks = document.querySelectorAll(".inback");
+  inBacks.forEach(b => b.addEventListener("click", goBack));
   $("#btnShop").addEventListener("click", () => go("shop"));
   // 첫 화면의 금성을 누르면 금성상회 소개 페이지로
   document.querySelector(".venus").addEventListener("click", () => { if (state === "home") go("intro"); });

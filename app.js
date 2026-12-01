@@ -170,7 +170,7 @@
       memo: f.memo.value.trim(), website: f.website.value
     };
     localStorage.setItem("gs_reporter", JSON.stringify({ nick: data.nick, ship: data.ship }));
-    const line = `[금성상회 청해진] ${data.kind} 신고 · ${data.padName} · ${data.nick} / ${data.ship}${data.memo ? " · " + data.memo : ""}`;
+    const line = `[금성상회] ${data.kind} 신고 · ${data.padName} · ${data.nick} / ${data.ship}${data.memo ? " · " + data.memo : ""}`;
 
     if (!CFG.REPORT_ENDPOINT) {
       try { await navigator.clipboard.writeText(line); } catch (_) {}

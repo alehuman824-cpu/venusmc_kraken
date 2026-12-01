@@ -287,3 +287,5 @@ footer{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;padding:1
   .intro-panels{padding:12px 0 0;border-left:0;border-top:1px solid #3a3320;min-height:0}
   .emblem-grid{grid-template-columns:1fr}.route{grid-template-columns:repeat(3,1fr);row-gap:16px}.route::before{display:none}
 }
+.brand h1 .brand-en{margin-left:8px;font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--gold);vertical-align:middle}
+@media (max-width:640px){.brand h1 .brand-en{display:block;margin:1px 0 0;font-size:10px}}

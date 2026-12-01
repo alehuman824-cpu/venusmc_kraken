@@ -253,7 +253,7 @@
         <span class="k">${esc(s.kind)}${s.status === "private" ? `<em class="badge">프라이빗</em>` : ""}</span>
         <span class="n">${esc(s.name)}</span>
         ${s.status === "pending"
-          ? `<span><span class="p">입점 대기 중</span></span>`
+          ? `<span><span class="i">입점 문의: @MNJN_VENUS_CO</span><span class="p">입점 대기 중</span></span>`
           : `<span><span class="i">대표 품목 · ${esc(s.item)}</span><span class="p">${esc(s.price)}</span></span>`}
       </button>`).join("") + `</div>`;
     const h = document.querySelector(".sp-shops h2");
@@ -273,7 +273,7 @@
     if (!s) return;
     if (s.status === "pending" || s.status === "private") {
       open(`<div class="sd-kind">${esc(s.kind)}</div><h2>${esc(s.name)}</h2>
-        <p class="sub">${s.status === "pending" ? "입점 대기 중이에요. 입점이 확정되면 품목과 가격이 이곳에 공개돼요." : "프라이빗 상점이에요. 초대받은 분만 이용할 수 있어요."}</p>`);
+        <p class="sub">${s.status === "pending" ? "입점 대기 중이에요. 입점이 확정되면 품목과 가격이 이곳에 공개돼요. 입점 문의: @MNJN_VENUS_CO" : "프라이빗 상점이에요. 초대받은 분만 이용할 수 있어요."}</p>`);
       return;
     }
     open(`<div class="sd-kind">${esc(s.kind)}</div>

@@ -115,9 +115,9 @@
     if (!inShop && !inLobby && !inIntro && !inDiscord) { stage.dataset.state = next; }
     if (inLobby) lobbyStart(); else lobbyStop();
     back.hidden = next === "home";
-    inBacks.forEach(b => { b.hidden = next === "home"; });
+    $("#navfab").hidden = next === "home";
     const HINTS = {
-      home: "<b>청해진(Drake Kraken Privateer)</b>은 착륙 신청과 포구 상점, <b>금성 원(890 JUMP)</b>은 디스코드 초대와 승무원 안내, <b>금성</b>은 금성상회 소개 페이지로 이어져요.",
+      home: "<b>청해진(Drake Kraken Privateer)</b>은 착륙 신청과 포구 상점, <b>금성 원(890 JUMP)</b>은 디스코드 및 890 JUMP 소개, <b>금성</b>은 금성상회 안내를 확인할 수 있어요.",
       zoom: "<b>패드</b>를 누르면 착륙·이륙 요청, <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.",
       pads: "<b>패드 번호</b>를 누르면 착륙·이륙 요청, 오른쪽 <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.",
       z890: "왼쪽 <b>격납고 문</b>을 누르면 디스코드 채널 초대 링크로 이동하거나 복사할 수 있고, <b>선체</b>를 누르면 승무원 안내 페이지로 넘어가요."
@@ -139,8 +139,9 @@
   }
   back.addEventListener("click", goBack);
   // 화면 안쪽 뒤로 버튼 (상단 헤더의 뒤로와 같은 동작)
-  const inBacks = document.querySelectorAll(".inback");
-  inBacks.forEach(b => b.addEventListener("click", goBack));
+  $("#fabBack").addEventListener("click", goBack);
+  // 홈 버튼: 첫 화면으로 돌아가며 페이지를 새로고침해요
+  $("#fabHome").addEventListener("click", () => { go("home"); location.reload(); });
   $("#btnShop").addEventListener("click", () => go("shop"));
   // 첫 화면의 금성을 누르면 금성상회 소개 페이지로
   document.querySelector(".venus").addEventListener("click", () => { if (state === "home") go("intro"); });

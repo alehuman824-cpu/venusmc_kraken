@@ -25,7 +25,6 @@
 
 <main>
   <div class="stage" id="stage" data-state="home">
-    <button type="button" class="inback" hidden aria-label="뒤로">← 뒤로</button>
     <img class="layer space" src="img/space.jpg" alt="">
     <img class="layer venus" src="img/venus.webp" alt="금성" title="금성 · 금성상회 소개">
 
@@ -56,7 +55,6 @@
 
   <!-- 금성상회 소개 페이지 (첫 화면의 금성을 누르면 열려요). 소개문 1차수정본 그대로, 섹터별로 나눠 보여줘요 -->
   <section class="intro" id="intro" hidden>
-    <button type="button" class="inback inline intro-back" aria-label="뒤로">← 뒤로</button>
     <div class="intro-head">
       <img class="intro-mark" src="img/logo.svg" alt="금성상회 상징">
       <div class="intro-title">
@@ -189,7 +187,6 @@
 
   <!-- 디스코드 초대 페이지 (890 격납고 문을 누르면 넘어와요) -->
   <section class="dc" id="discord" hidden>
-    <button type="button" class="inback inline" aria-label="뒤로">← 뒤로</button>
     <div class="dc-card">
       <img class="dc-mark" src="img/logo.svg" alt="금성상회 상징">
       <h2>금성 원 격납고</h2>
@@ -207,7 +204,6 @@
   <!-- 금성 원 로비 (890 선체를 누르면 넘어와요) -->
   <section class="lobby" id="lobby" data-who="" hidden>
     <div class="lobby-in">
-      <button type="button" class="inback" aria-label="뒤로">← 뒤로</button>
       <img class="lobby-bg" src="img/lobby_bg.webp" alt="금성 원 로비">
       <div class="lobby-crew" id="lobbyCrew">
         <div class="lm male" id="lmMale"><img src="img/crew_male.webp" alt="연오 (남성 승무원)"></div>
@@ -229,7 +225,6 @@
   <section class="shop" id="shop" hidden>
     <div class="shop-grid">
       <section class="sp sp-about">
-        <button type="button" class="inback inline" aria-label="뒤로">← 뒤로</button>
         <h2>포구 상점이란?</h2>
         <div class="sp-scroll">
           <p class="lead">청해진(Drake Kraken Privateer)에 입점한 상점들이 모여 있는 포구예요. 이 사이트에서는 상점 정보만 보여 드리고, 실제 구매와 거래는 모두 Star Citizen 인게임에서 이루어져요. 패드에 착륙한 뒤 선체 안쪽 상점가에서 필요한 물건을 사고팔 수 있어요.</p>
@@ -267,6 +262,14 @@
     <button class="close" id="mClose" aria-label="닫기">×</button>
     <div id="mBody"></div>
   </div>
+</div>
+
+<!-- 우측 하단 이동 버튼: 뒤로 + 홈(새로고침) -->
+<div class="navfab" id="navfab" hidden>
+  <button type="button" id="fabBack" aria-label="뒤로">← 뒤로</button>
+  <button type="button" id="fabHome" aria-label="홈으로 (새로고침)" title="홈으로 (새로고침)">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></svg>
+  </button>
 </div>
 
 <script src="config.js"></script>

@@ -35,9 +35,9 @@ main{padding:10px 10px 0}
 /* 금성: 오른쪽 위, 작게 */
 .venus{width:12%;left:85%;top:3%;filter:drop-shadow(0 0 14px rgba(255,235,200,.18));
   transition:transform 1.1s var(--ease),opacity .8s;pointer-events:none}
-.stage[data-state="zoom"] .venus{transform:translate(40%,-26%) scale(.72);opacity:1}
-.stage[data-state="pads"] .venus{transform:translate(25%,-25%) scale(.7);opacity:1}
-.stage[data-state="z890"] .venus{transform:translate(25%,-17%) scale(.9);opacity:1}
+.stage[data-state="zoom"] .venus{transform:translate(260%,-170%) scale(1.5);opacity:0}
+.stage[data-state="pads"] .venus{transform:translate(300%,-200%) scale(1.5);opacity:0}
+.stage[data-state="z890"] .venus{transform:translate(260%,-170%) scale(1.5);opacity:0}
 
 /* 금성 원(890 점프): 첫 화면 오른쪽 아래. 크라켄을 누르면 빠지고, 890을 누르면 한가운데로 확대 */
 #w890{transform-origin:73.65% 61.75%}

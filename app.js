@@ -127,6 +127,13 @@
     else go("home");
   });
   $("#btnShop").addEventListener("click", () => go("shop"));
+  // 로고·사이트명을 누르면 첫 화면으로
+  document.querySelectorAll(".brand-home").forEach(el => el.addEventListener("click", e => {
+    e.preventDefault();
+    const m = document.querySelector("dialog[open]");
+    if (m && m.close) m.close();
+    go("home");
+  }));
 
   // ---------- 모달 ----------
   const modal = $("#modal"), mBody = $("#mBody");

@@ -170,3 +170,8 @@ footer{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;padding:1
 .scard.pending{opacity:.6;border-style:dashed}
 .scard.private{border-color:#7b6bd6;background:linear-gradient(160deg,#1d1a3f,#121432)}
 .scard .badge{font-style:normal;font-size:11px;margin-left:6px;padding:1px 7px;border-radius:999px;background:#3a3478;color:#d9d3ff}
+
+.brand-home{color:inherit;text-decoration:none;cursor:pointer;display:inline-block}
+.brand-logo{line-height:0}
+.brand-home:hover{opacity:.85}
+.brand-home:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:6px}

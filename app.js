@@ -165,12 +165,11 @@
     intro.querySelectorAll(".ip").forEach(p => { p.hidden = p.dataset.sec !== id; });
   }
   introNav.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showSector(b.dataset.sec); });
-  // 로고·사이트명을 누르면 첫 화면으로
+  // 로고·사이트명을 누르면 첫 화면으로 돌아가며 페이지를 새로고침해요
   document.querySelectorAll(".brand-home").forEach(el => el.addEventListener("click", e => {
     e.preventDefault();
-    const m = document.querySelector("dialog[open]");
-    if (m && m.close) m.close();
     go("home");
+    location.reload();
   }));
 
   // ---------- 모달 ----------

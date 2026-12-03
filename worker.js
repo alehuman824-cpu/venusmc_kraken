@@ -7,11 +7,14 @@
 //   DISCORD_APP_ID        : 디스코드 앱의 Application ID (변수)
 //   DISCORD_CLIENT_SECRET : 디스코드 앱의 Client Secret (비밀, 명령어 등록할 때만 써요)
 //   REGISTER_KEY          : 명령어 등록 주소를 지키는 임의의 긴 문자열 (비밀)
+//   DISCORD_BOT_TOKEN     : 봇 토큰 (비밀). 운행·정비·폐쇄 안내를 올릴 때 써요 (control.js)
 // 경로
 //   POST /                : 사이트의 이착륙 신고
 //   GET  /                : 현재 사용중인 패드 목록 {now, pads:{번호:{handle,ship,since,expires_at}}}
 //   POST /discord         : 디스코드 슬래시 명령(/착륙, /이륙, /패드현황, /함선정보) 받는 곳 (Interactions Endpoint URL)
 //   GET  /discord/register?key=REGISTER_KEY : 슬래시 명령을 디스코드에 등록 (처음 한 번, 명령을 바꿀 때)
+
+import { CONTROL_COMMANDS, CONTROL_NAMES, handleControl, readState, blockedText, publicState } from "./control.js";
 
 const MAX = { nick: 32, ship: 60, memo: 120 };
 const KINDS = ["착륙", "이륙"];
@@ -60,6 +63,9 @@ async function report(env, { pad, kind, nick, ship, memo, discordId = null, via 
       await initDb(env.DB);
       const now = Date.now();
       if (landing) {
+        // 정비·폐쇄 중에는 착륙을 받지 않아요 (디스코드에도 올리지 않아요).
+        const kraken = await readState(env.DB, now);
+        if (kraken.blocked) return { status: 409, text: blockedText(kraken) };
         // 비어 있거나 만료됐거나 같은 사람일 때만 점유돼요 (한 문장으로 처리해서 동시 신청에도 안전해요).
         const res = await env.DB.prepare(
           "INSERT INTO pads (pad_id, handle, ship, since, expires_at, discord_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6) " +
@@ -115,6 +121,7 @@ async function report(env, { pad, kind, nick, ship, memo, discordId = null, via 
 // ---------- 디스코드 슬래시 명령 ----------
 const padChoices = Object.entries(PADS).map(([v, name]) => ({ name, value: Number(v) }));
 const COMMANDS = [
+  ...CONTROL_COMMANDS,
   {
     name: "패드현황", description: "크라켄 패드 6개의 사용 현황 보기", type: 1, contexts: [0], integration_types: [0],
   },
@@ -167,10 +174,11 @@ const won = (n) => n.toLocaleString("en-US") + " aUEC";
 // ---------- /패드현황 ----------
 async function padStatus(env) {
   if (!env.DB) return say("패드 상태 저장소가 아직 연결되지 않았어요.");
-  let rows;
+  let rows, blocked = false;
   try {
     await initDb(env.DB);
     const now = Date.now();
+    ({ blocked } = await readState(env.DB, now));
     ({ results: rows } = await env.DB.prepare("SELECT pad_id, handle, ship, expires_at FROM pads WHERE expires_at > ?").bind(now).all());
   } catch { return say("패드 상태를 불러오지 못했어요. 잠시 뒤에 다시 해주세요."); }
   const by = Object.fromEntries(rows.map((r) => [r.pad_id, r]));
@@ -180,12 +188,12 @@ async function padStatus(env) {
     const r = by[id];
     const value = r
       ? `🔴 사용 중\n${r.handle} · ${r.ship}\n약 ${Math.max(1, Math.ceil((r.expires_at - now) / 60000))}분 뒤 자동 해제`
-      : "🟢 비어 있어요";
+      : blocked ? "⚪ 패드 사용 중단" : "🟢 비어 있어요";
     return { name, value, inline: true };
   });
   return sayEmbed({
     title: "⚓ 청해진 패드 현황",
-    description: used === 0 ? "지금은 패드가 모두 비어 있어요. 편하게 입항하세요!" : `${Object.keys(PADS).length}개 중 ${used}개 사용 중이에요.`,
+    description: blocked ? "⛔ 지금은 착륙 신청을 받지 않아요. 이륙 신고만 할 수 있어요." : used === 0 ? "지금은 패드가 모두 비어 있어요. 편하게 입항하세요!" : `${Object.keys(PADS).length}개 중 ${used}개 사용 중이에요.`,
     color: used === Object.keys(PADS).length ? 0xd9534f : 0x4cc38a,
     fields,
     footer: { text: "착륙은 /착륙, 이륙은 /이륙으로 신고해주세요" },
@@ -271,7 +279,7 @@ async function shipInfo(value) {
   });
 }
 
-async function handleDiscord(request, env) {
+async function handleDiscord(request, env, ctx) {
   const body = await request.text();
   if (!(await verifySignature(request, body, env.DISCORD_PUBLIC_KEY))) return new Response("invalid signature", { status: 401 });
   let it;
@@ -295,6 +303,7 @@ async function handleDiscord(request, env) {
   if (it.type !== 2) return say("지원하지 않는 요청이에요.");
 
   const kind = it.data?.name;
+  if (CONTROL_NAMES.includes(kind)) return handleControl(it, env, ctx);
   if (kind === "패드현황") return padStatus(env);
   if (kind === "함선정보") return shipInfo(clean(opts["함선"], 100));
   if (!KINDS.includes(kind)) return say("알 수 없는 명령이에요.");
@@ -360,9 +369,9 @@ async function registerCommands(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === "/discord" && request.method === "POST") return handleDiscord(request, env);
+    if (url.pathname === "/discord" && request.method === "POST") return handleDiscord(request, env, ctx);
     if (url.pathname === "/discord/register" && request.method === "GET") return registerCommands(request, env);
 
     const origin = request.headers.get("Origin") || "";
@@ -387,7 +396,8 @@ export default {
         ).bind(now).all();
         const pads = {};
         for (const r of results) pads[r.pad_id] = { handle: r.handle, ship: r.ship, since: r.since, expires_at: r.expires_at };
-        return new Response(JSON.stringify({ now, pads }), {
+        const kraken = publicState(await readState(env.DB, now));
+        return new Response(JSON.stringify({ now, pads, kraken }), {
           headers: { ...cors, "Content-Type": "application/json", "Cache-Control": "no-store" },
         });
       } catch { return reply(500, "상태를 불러오지 못했어요."); }

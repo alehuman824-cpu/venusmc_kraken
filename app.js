@@ -35,6 +35,8 @@
   let padStatus = {};      // 패드 번호 -> {handle, ship, expires_at}
   let statusSkew = 0;      // 서버 시계 - 내 시계
   let pollTimer = null;
+  let kraken = null;       // 청해진 상태 (운행·정비·폐쇄)
+  const stopName = (k) => k.mode === "폐쇄" ? "운영 폐쇄" : "정비";
 
   function poly(parent, pts, cls, title, onClick) {
     const p = document.createElementNS(NS, "polygon");
@@ -79,9 +81,12 @@
     poly(svgT, HULL_TOP, "hs", "선체 · 포구 상점", () => go("shop"));
     PADS.forEach(p => {
       const busy = padStatus[p.id];
-      poly(svgT, p.pts, busy ? "hs busy" : "hs", busy ? `${p.name} · 사용중 (${busy.handle})` : p.name, () => openReport(p));
+      const off = !busy && !!(kraken && kraken.blocked); // 착륙해 있는 패드는 '사용중'을 계속 보여줘요
+      const title = busy ? `${p.name} · 사용중 (${busy.handle})` : off ? `${p.name} · 패드 사용 중단` : p.name;
+      poly(svgT, p.pts, busy ? "hs busy" : off ? "hs closed" : "hs", title, () => openReport(p));
       const small = p.size === "S";
-      text(svgT, p.label[0], p.label[1], String(p.id), small ? "hs-label s" : "hs-label");
+      text(svgT, p.label[0], p.label[1], String(p.id), `hs-label${small ? " s" : ""}${off ? " off" : ""}`);
+      if (off) text(svgT, p.label[0], p.label[1] + (small ? 48 : 56), "패드 사용 중단", small ? "hs-off s" : "hs-off", small ? S_TEXT_MAX : 0);
       if (busy) {
         text(svgT, p.label[0], p.label[1] + (small ? 48 : 56), `사용중(${Array.from(busy.handle).slice(0, 5).join("")})`,
           small ? "hs-busy s" : "hs-busy", small ? S_TEXT_MAX : 0);
@@ -97,8 +102,9 @@
       if (!r.ok) return;
       const d = await r.json();
       padStatus = d.pads || {};
+      kraken = d.kraken || null;
       statusSkew = (d.now || Date.now()) - Date.now();
-      if (state === "pads") buildTop();
+      if (state === "pads") { buildTop(); showHint(); }
     } catch (_) {}
   }
   function startPolling() {
@@ -120,6 +126,31 @@
     if (window.ResizeObserver) { const ro = new ResizeObserver(upd); if (top) ro.observe(top); if (dock) ro.observe(dock); }
   })();
 
+  // 패드 화면 하단 안내줄: 정비·폐쇄(예정 포함)면 상태를 알려줘요
+  const PADS_HINT = "<b>패드 번호</b>를 누르면 착륙·이륙 요청, 오른쪽 <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.";
+  const HINTS = {
+    home: "<b>청해진(Drake Kraken Privateer)</b>은 착륙 신청과 포구 상점, <b>금성 원(890 JUMP)</b>은 디스코드 및 890 JUMP 소개, <b>금성</b>은 금성상회 안내를 확인할 수 있어요.",
+    zoom: "<b>패드</b>를 누르면 착륙·이륙 요청, <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.",
+    pads: PADS_HINT,
+    z890: "왼쪽 <b>격납고 문</b>을 누르면 디스코드 채널 초대 링크로 이동하거나 복사할 수 있고, <b>선체</b>를 누르면 승무원 안내 페이지로 넘어가요."
+  };
+  function showHint() {
+    let html = HINTS[state] || "", tone = "";
+    const k = kraken;
+    if (state === "pads" && k && (k.blocked || k.pending)) {
+      const closed = k.mode === "폐쇄";
+      const when = k.initial ? "2949년~현재 제작 및 정비 작업중" : k.period || "";
+      const head = `${closed ? "⛔" : "🔧"} 청해진 ${stopName(k)} ${k.pending ? "예정" : "중"}`;
+      tone = closed ? "closed" : "maint";
+      html = `<strong>${head}</strong>${when ? " · " + esc(when) : ""}<br>` + (k.blocked
+        ? "착륙 신청은 받지 않으며 이륙 신고만 가능해요. 오른쪽 <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요."
+        : PADS_HINT);
+    }
+    hint.className = tone ? `hint ${tone}` : "hint";
+    hint.hidden = !html;
+    if (html && hint.innerHTML !== html) hint.innerHTML = html;
+  }
+
   function go(next) {
     state = next;
     const inShop = next === "shop", inLobby = next === "lobby", inIntro = next === "intro", inDiscord = next === "discord";
@@ -128,14 +159,7 @@
     document.body.classList.toggle("on-stage", !(inShop || inLobby || inIntro || inDiscord));
     if (inLobby) lobbyStart(); else lobbyStop();
     $("#navfab").hidden = next === "home";
-    const HINTS = {
-      home: "<b>청해진(Drake Kraken Privateer)</b>은 착륙 신청과 포구 상점, <b>금성 원(890 JUMP)</b>은 디스코드 및 890 JUMP 소개, <b>금성</b>은 금성상회 안내를 확인할 수 있어요.",
-      zoom: "<b>패드</b>를 누르면 착륙·이륙 요청, <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.",
-      pads: "<b>패드 번호</b>를 누르면 착륙·이륙 요청, 오른쪽 <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.",
-      z890: "왼쪽 <b>격납고 문</b>을 누르면 디스코드 채널 초대 링크로 이동하거나 복사할 수 있고, <b>선체</b>를 누르면 승무원 안내 페이지로 넘어가요."
-    };
-    hint.hidden = !HINTS[next];
-    if (HINTS[next]) hint.innerHTML = HINTS[next];
+    showHint();
     buildPersp();
     if (next === "pads") { buildTop(); startPolling(); } else stopPolling();
     if (next === "shop") loadMarket();
@@ -193,14 +217,16 @@
       .filter(([, list]) => list.length);
     const shipOpts = groups.map(([label, list]) => `<optgroup label="${label}">${opt(list)}</optgroup>`).join("");
     const kinds = groups.map(([label]) => label).join("·");
+    const off = !!(kraken && kraken.blocked); // 정비·폐쇄 중에는 이륙만
     open(`
       <h2>이착륙 신고 · ${esc(pad.name)}</h2>
       ${padStatus[pad.id] ? `<p class="msg err">현재 ${esc(padStatus[pad.id].handle)} (${esc(padStatus[pad.id].ship)})이 사용 중이에요. 약 ${minLeft(padStatus[pad.id])}분 뒤 자동 해제돼요.</p>` : ""}
-      <p class="sub">제출하면 금성상회 디스코드 채널에 올라가요. 착륙하면 30분 동안 사용중으로 표시돼요.</p>
+      ${off ? `<p class="msg err">청해진이 ${stopName(kraken)} 중이라 착륙 신청을 받지 않아요. 이륙 신고만 할 수 있어요.</p>` : ""}
+      <p class="sub">제출하면 금성상회 디스코드 채널에 올라가요.${off ? "" : " 착륙하면 30분 동안 사용중으로 표시돼요."}</p>
       <form id="rf" autocomplete="off">
         <div class="seg">
-          <input type="radio" name="kind" id="k1" value="착륙" checked><label for="k1">착륙</label>
-          <input type="radio" name="kind" id="k2" value="이륙"><label for="k2">이륙</label>
+          <input type="radio" name="kind" id="k1" value="착륙" ${off ? "disabled" : "checked"}><label for="k1">착륙</label>
+          <input type="radio" name="kind" id="k2" value="이륙" ${off ? "checked" : ""}><label for="k2">이륙</label>
         </div>
         <label for="nick">닉네임 (인게임 핸들)</label>
         <input id="nick" name="nick" maxlength="32" required value="${esc(saved.nick || "")}">
@@ -264,8 +290,30 @@
     if (m < 1440) return `${Math.floor(m / 60)}시간 전`;
     return `${Math.floor(m / 1440)}일 전`;
   }
+  function locHtml(k) {
+    const card = (top, big, lines, note, cls) => `<h2>청해진 위치</h2>
+      <div class="loc-card">
+        <div class="when">${esc(top)}</div>
+        <div class="big ${cls || ""}">${esc(big)}</div>
+        ${lines.filter(Boolean).map(l => `<div class="when">${esc(l)}</div>`).join("")}
+      </div>
+      <p class="sub" style="margin-top:12px">${esc(note)}</p>`;
+    const system = `${k.system || "Stanton"} 시스템`;
+    const soon = k.pending ? `${stopName(k)} 예정: ${k.period}` : "";
+    if (k.initial) return card(system, "정비중", ["2949년~현재 제작 및 정비 작업중"], "해당 위치는 청해진이 운영될 때 업데이트 됩니다.");
+    if (k.blocked && k.mode === "폐쇄") return card("청해진 운영 안내", "운영 폐쇄", [`사유: ${k.reason}`, `폐쇄 기간: ${k.period}`], "착륙 신청은 받지 않으며, 이륙 신고는 가능합니다.", "closed");
+    if (k.blocked) return card(system, "정비중", [`정비 기간: ${k.period}`], "정비 중에는 착륙 신청을 받지 않아요. 이륙 신고는 할 수 있어요.");
+    // 운행 중 (예약만 있고 위치를 정한 적이 없으면 위치 미정)
+    return card(system, k.place || "위치 미정", [k.pending ? soon : `운행중 · ${k.updated} 갱신`], "패드를 눌러 착륙을 신청할 수 있어요.");
+  }
   async function openLoc() {
     open(`<h2>청해진 위치</h2><p class="sub">불러오는 중…</p>`);
+    if (CFG.REPORT_ENDPOINT) {
+      try {
+        const live = await (await fetch(CFG.REPORT_ENDPOINT, { cache: "no-store" })).json();
+        if (live.kraken) { kraken = live.kraken; open(locHtml(kraken)); return; }
+      } catch (_) {} // 상태를 못 읽으면 파일에 적힌 위치를 보여줘요
+    }
     try {
       const d = await (await fetch("data/location.json", { cache: "no-cache" })).json();
       open(`<h2>청해진 위치</h2>

@@ -160,6 +160,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
 .loc-card{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--navy2)}
 .loc-card .big{font-size:22px;color:var(--gold2);font-weight:800;margin:2px 0}
 .loc-card .when{color:var(--mute);font-size:13px}
+.loc-card .big.closed{color:#ff9a9a}
+/* ---------- 정비·폐쇄 표시 ---------- */
+.hs.closed{fill:rgba(120,128,145,.28);stroke:#7b8496;stroke-width:4;stroke-linejoin:round}
+#svgTop .hs-label.off{fill:#8b93a5}
+#svgTop .hs-off{fill:#c3c9d6;font-size:32px;font-weight:800;pointer-events:none;paint-order:stroke;stroke:#10151f;stroke-width:8px;stroke-linejoin:round;text-anchor:middle}
+#svgTop .hs-off.s{font-size:22px;stroke-width:5px}
+.hint.closed{border-color:#a34a55;border-left-color:#e5534b;background:rgba(36,21,42,.9)}
+.hint.maint{border-color:#8a6a2a;border-left-color:#f0b232;background:rgba(38,30,16,.9)}
+.hint.closed strong{color:#ff9a9a}
+.hint.maint strong{color:#f0c35a}
+.seg input:disabled+label{opacity:.4;cursor:not-allowed}
 footer{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;padding:14px;color:#5f6c8a;font-size:11px}
 /* 첫 화면·확대 화면에서는 안내문과 푸터가 배경 위에 겹쳐서 보여요 */
 body.on-stage main{padding:0}

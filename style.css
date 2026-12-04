@@ -312,13 +312,13 @@ body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #
 .pt-tag text{fill:#f0d58a;font-size:30px;font-weight:700;text-anchor:middle}
 .pt-mob{display:none;gap:8px;margin-top:10px}
 .pt-mob button{flex:1}
-.pt-page{border:1px solid var(--gold);border-radius:10px;padding:20px;aspect-ratio:2576/1449;
+.pt-page{display:flex;flex-direction:column;border:1px solid var(--gold);border-radius:10px;padding:20px;aspect-ratio:2576/1449;
   background:linear-gradient(rgba(5,9,18,.88),rgba(5,9,18,.96)),url(img/port_bg.webp) center/cover}
 .pt-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
 .pt-head h2{margin:0;color:var(--gold2)}
 .pt-head span{margin-left:auto;color:var(--mute);font-size:12px}
 .pt-panel{background:rgba(11,20,38,.85);border:1px solid var(--line);border-radius:12px;padding:18px}
-.pt-two{display:grid;grid-template-columns:minmax(260px,1fr) 3fr;gap:16px}
+.pt-two{flex:1;display:grid;grid-template-columns:minmax(260px,1fr) 3fr;gap:16px}
 .pt-about h2{margin:0 0 10px;font-size:18px;color:var(--gold2)}
 .pt-about .lead,.pt-about .steps li,.pt-about .lore{font-size:13px}
 .pt-about .steps{gap:6px}
@@ -336,8 +336,12 @@ body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #
 .pt-card.pending{border-style:dashed;opacity:.7}
 .pt-who{color:#8fb4ff;font-size:13px}
 .pt-list{max-width:900px;margin:0 auto}
-.pt-list.private .pt-card{border-color:#7b6bd6;background:#17163a}
-.pt-intro{color:#c9c2f5}
+.pt-two.private .pt-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pt-two.private .pt-card{border-color:#7b6bd6;background:#17163a;padding:24px;gap:10px}
+.pt-two.private .pt-card b{font-size:32px}
+.pt-two.private .pt-card small,.pt-two.private .pt-who{font-size:15px}
+.pt-two.private .pt-card em{font-size:16px}
+.pt-note{color:#c9c2f5;font-size:15px;line-height:1.7;margin-top:8px}
 .pt-row{display:flex;gap:14px;padding:16px 0;border-top:1px solid #1d2c52}
 .pt-row:first-child{border-top:0}
 .pt-row i{flex:none;align-self:flex-start;font-style:normal;font-size:12px;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:2px 12px}
@@ -346,10 +350,12 @@ body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #
 @media (max-width:1100px){
   .pt-page{aspect-ratio:auto}
   .pt-two .pt-cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(230px,auto)}
+  .pt-two.private .pt-card{padding:16px}
 }
 @media (max-width:800px){
   .pt-page{padding:12px}
   .pt-two{grid-template-columns:1fr}
+  .pt-two.private .pt-cards{grid-template-columns:1fr}
   .pt-about{order:2}
   .pt-head span{display:none}
 }

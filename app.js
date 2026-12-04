@@ -342,6 +342,8 @@
   const isPrivate = (s) => s.private || s.status === "private";
   // 대표 품목은 2개까지: 대표 품목 + 가격이 다른 첫 번째 품목
   const topItems = (s) => {
+    // 프라이빗 카드는 3개까지, 나머지는 눌렀을 때 상세 창에서 보여줘요
+    if (isPrivate(s)) return (s.items || []).slice(0, 3).map(i => [i.n, i.p]);
     const x = (s.items || []).find(i => `${i.p} aUEC` !== s.price);
     return [[s.item, s.price], ...(x ? [[x.n, x.p.includes("%") ? x.p : `${x.p} aUEC`]] : [])];
   };
@@ -349,6 +351,7 @@
     const wait = s.status === "pending";
     return `<button type="button" class="pt-card${wait ? " pending" : ""}" data-id="${esc(s.id)}">
       <small>${esc(s.kind)}${wait ? " · 입점 대기" : ""}</small><b>${esc(s.name)}</b>
+      ${!wait && isPrivate(s) ? `<span class="pt-note">${esc(s.note)}</span>` : ""}
       ${!wait && s.owner ? `<span class="pt-who">상인 ${esc(s.owner)}</span>` : ""}
       <em>${wait ? "입점 문의: @MNJN_VENUS_CO" : topItems(s).map(([n, p]) => `<span>${esc(n)}<br><strong>${esc(p)}</strong></span>`).join("")}</em>
     </button>`;
@@ -359,15 +362,18 @@
     if (portView === "port") return;
     const shops = $("#ptShops"), cards = $("#ptCards"), body = $("#ptBody");
     $("#ptTitle").textContent = PT_TITLE[portView];
-    shops.hidden = portView !== "shop";
-    body.hidden = portView === "shop";
+    const isNotice = portView === "notice";
+    shops.hidden = isNotice;
+    body.hidden = !isNotice;
+    shops.classList.toggle("private", portView === "private");
+    $("#ptAboutShop").hidden = portView !== "shop";
+    $("#ptAboutPrivate").hidden = portView !== "private";
     cards.innerHTML = body.innerHTML = "";
     $("#ptSub").textContent = "";
-    if (!market) { (portView === "shop" ? cards : body).innerHTML = `<p class="msg">불러오는 중…</p>`; return; }
+    if (!market) { (isNotice ? body : cards).innerHTML = `<p class="msg">불러오는 중…</p>`; return; }
     $("#ptSub").textContent = [market.sample ? "예시 데이터" : "", portView === "notice" ? "" : "거래는 Star Citizen 인게임에서 해요"].filter(Boolean).join(" · ");
     const list = (market.shops || []).filter(s => isPrivate(s) === (portView === "private"));
-    if (portView === "shop") cards.innerHTML = list.map(shopCard).join("");
-    else if (portView === "private") body.innerHTML = `<div class="pt-list private"><p class="pt-intro">초대받은 분을 위한 상점 공간이에요. 지금은 누구나 볼 수 있어요.</p><div class="pt-cards">${list.map(shopCard).join("")}</div></div>`;
+    if (!isNotice) cards.innerHTML = list.map(shopCard).join("");
     else body.innerHTML = `<div class="pt-list pt-panel">${(market.notices || []).map(n => `
       <div class="pt-row"><i>${esc(n.tag)}</i><div><b>${esc(n.title)}</b><p>${esc(n.body)}</p></div><time>${esc(n.date)}</time></div>`).join("")}</div>`;
   }

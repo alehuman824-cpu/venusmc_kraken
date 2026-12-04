@@ -9,7 +9,7 @@
   const SHIP = "105,580 240,500 322,444 248,414 208,400 202,335 215,300 240,340 305,296 380,245 405,242 460,190 490,195 545,188 600,195 630,215 700,140 830,88 930,58 1020,32 1055,45 1105,95 1100,140 1085,215 1040,255 1015,300 960,320 850,335 745,425 665,470 600,490 590,560 548,605 520,590 430,570 330,585 240,605 180,607";
   // 사선 뷰의 뒤쪽 선체(패드 뒤: 함교·엔진): 누르면 포구 상점. 앞쪽 선체는 누를 수 없어요.
   const HULL_REAR = "630,215 700,140 830,88 930,58 1020,32 1055,45 1105,95 1100,140 1085,215 1040,255 1015,300 960,320 850,335 745,425 700,420 700,404 860,308 860,206 830,204 700,232 630,228";
-  // 앞쪽 선체의 크라켄 그림: 누르면 금성상회 훈련소 (검은 문양판에 맞춘 영역)
+  // 앞쪽 선체의 크라켄 그림: 누르면 청해진 만남의 장소 (검은 문양판에 맞춘 영역)
   const EMBLEM = "327,484 349,477 349,498 330,507";
   // 890 점프: viewBox 1088 x 640 (890.webp 윤곽)
   const HANGAR890 = "213,441 308,341 345,336 442,396 444,413 330,452 250,469";
@@ -32,7 +32,7 @@
   const HULL_TOP = "1473,395 1559,382 1868,258 1963,249 1980,387 2401,430 2427,533 2530,567 2527,825 2427,834 2401,928 1980,928 1963,1134 1894,1134 1877,1014 1825,808 1585,808 1473,567";
   const S_TEXT_MAX = 150; // 소형 패드 안에서 "사용중(핸들)"이 차지할 최대 가로 길이
 
-  const stage = $("#stage"), shop = $("#shop"), lobby = $("#lobby"), intro = $("#intro"), discord = $("#discord"), training = $("#training");
+  const stage = $("#stage"), shop = $("#shop"), lobby = $("#lobby"), intro = $("#intro"), discord = $("#discord"), meet = $("#meet");
   const svgP = $("#svgPersp"), svgT = $("#svgTop"), svg8 = $("#svg890"), hint = $("#hint");
   let state = "home";
   let dcFromHeader = false; // 헤더 디스코드 버튼으로 들어왔으면 뒤로가 첫 화면으로
@@ -78,7 +78,7 @@
     } else if (state === "zoom") {
       poly(svgP, HULL_REAR, "hs", "선체 · 상점", () => go("shop"));
       poly(svgP, PAD_REGION, "hs", "패드 · 이착륙 신고", () => go("pads"));
-      poly(svgP, EMBLEM, "hs", "크라켄 · 금성상회 훈련소", () => go("training"));
+      poly(svgP, EMBLEM, "hs", "청해진", () => go("meet"));
     }
   }
   function buildTop() {
@@ -158,11 +158,11 @@
 
   function go(next) {
     state = next;
-    const inShop = next === "shop", inLobby = next === "lobby", inIntro = next === "intro", inDiscord = next === "discord", inTraining = next === "training";
-    training.hidden = !inTraining;
-    stage.hidden = inShop || inLobby || inIntro || inDiscord || inTraining; shop.hidden = !inShop; lobby.hidden = !inLobby; intro.hidden = !inIntro; discord.hidden = !inDiscord;
-    if (!inShop && !inLobby && !inIntro && !inDiscord && !inTraining) { stage.dataset.state = next; }
-    document.body.classList.toggle("on-stage", !(inShop || inLobby || inIntro || inDiscord || inTraining));
+    const inShop = next === "shop", inLobby = next === "lobby", inIntro = next === "intro", inDiscord = next === "discord", inMeet = next === "meet";
+    meet.hidden = !inMeet;
+    stage.hidden = inShop || inLobby || inIntro || inDiscord || inMeet; shop.hidden = !inShop; lobby.hidden = !inLobby; intro.hidden = !inIntro; discord.hidden = !inDiscord;
+    if (!inShop && !inLobby && !inIntro && !inDiscord && !inMeet) { stage.dataset.state = next; }
+    document.body.classList.toggle("on-stage", !(inShop || inLobby || inIntro || inDiscord || inMeet));
     if (inLobby) lobbyStart(); else lobbyStop();
     $("#navfab").hidden = next === "home";
     showHint();
@@ -174,7 +174,7 @@
 
   function goBack() {
     if (state === "pads") go("zoom");
-    else if (state === "shop" || state === "training") go("zoom");
+    else if (state === "shop" || state === "meet") go("zoom");
     else if (state === "z890") go("home");
     else if (state === "discord") go(dcFromHeader ? "home" : "z890");
     else if (state === "lobby") go("z890");

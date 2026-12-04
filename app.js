@@ -168,12 +168,13 @@
     showHint();
     buildPersp();
     if (next === "pads") { buildTop(); startPolling(); } else stopPolling();
-    if (next === "shop") loadMarket();
+    if (next === "shop") { showPort("port"); loadMarket(); }
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function goBack() {
     if (state === "pads") go("zoom");
+    else if (state === "shop" && portView !== "port") showPort("port");
     else if (state === "shop" || state === "meet") go("zoom");
     else if (state === "z890") go("home");
     else if (state === "discord") go(dcFromHeader ? "home" : "z890");
@@ -336,76 +337,80 @@
   $("#btnLoc").addEventListener("click", openLoc);
 
   // ---------- 포구 상점 ----------
-  const noticeList = $("#noticeList"), shopList = $("#shopList");
-  let market = null;
-
-  function renderMarket() {
-    noticeList.innerHTML = (market.notices || []).map(n => `
-      <div class="notice">
-        <span class="ntag ${esc(n.kind || "")}">${esc(n.tag)}</span>
-        <div class="nb"><div class="nt">${esc(n.title)}</div><div class="nx">${esc(n.body)}</div></div>
-        <span class="nd">${esc(n.date)}</span>
-      </div>`).join("");
-    shopList.innerHTML = `<div class="shop-cards">` + (market.shops || []).map(s => `
-      <button class="scard ${esc(s.status || "")}${s.private ? " private" : ""}" data-id="${esc(s.id)}">
-        <span class="k">${esc(s.kind)}${s.status === "private" ? `<em class="badge">프라이빗</em>` : ""}</span>
-        <span class="n">${esc(s.name)}</span>
-        ${s.status === "pending"
-          ? `<span><span class="i">입점 문의: @MNJN_VENUS_CO</span><span class="p">입점 대기 중</span></span>`
-          : s.status === "private"
-            ? `<span><span class="i">대표 품목 미공개</span></span>`
-            : `<span><span class="i">대표 품목 · ${esc(s.item)}</span><span class="p">${esc(s.price)}</span></span>`}
-      </button>`).join("") + `</div>`;
-    const h = document.querySelector(".sp-shops h2");
-    if (market.sample && h && !h.querySelector(".chip")) h.insertAdjacentHTML("beforeend", `<span class="chip">예시 데이터</span>`);
+  const PT_TITLE = { shop: "포구 상점", private: "프라이빗 상점", notice: "공지사항" };
+  let market = null, portView = "port";
+  const isPrivate = (s) => s.private || s.status === "private";
+  // 대표 품목은 2개까지: 대표 품목 + 가격이 다른 첫 번째 품목
+  const topItems = (s) => {
+    const x = (s.items || []).find(i => `${i.p} aUEC` !== s.price);
+    return [[s.item, s.price], ...(x ? [[x.n, x.p.includes("%") ? x.p : `${x.p} aUEC`]] : [])];
+  };
+  const shopCard = (s) => {
+    const wait = s.status === "pending";
+    return `<button type="button" class="pt-card${wait ? " pending" : ""}" data-id="${esc(s.id)}">
+      <small>${esc(s.kind)}${wait ? " · 입점 대기" : ""}</small><b>${esc(s.name)}</b>
+      ${!wait && s.owner ? `<span class="pt-who">상인 ${esc(s.owner)}</span>` : ""}
+      <em>${wait ? "입점 문의: @MNJN_VENUS_CO" : topItems(s).map(([n, p]) => `<span>${esc(n)}<br><strong>${esc(p)}</strong></span>`).join("")}</em>
+    </button>`;
+  };
+  function renderPort() {
+    $("#ptHome").hidden = portView !== "port";
+    $("#ptPage").hidden = portView === "port";
+    if (portView === "port") return;
+    const shops = $("#ptShops"), cards = $("#ptCards"), body = $("#ptBody");
+    $("#ptTitle").textContent = PT_TITLE[portView];
+    shops.hidden = portView !== "shop";
+    body.hidden = portView === "shop";
+    cards.innerHTML = body.innerHTML = "";
+    $("#ptSub").textContent = "";
+    if (!market) { (portView === "shop" ? cards : body).innerHTML = `<p class="msg">불러오는 중…</p>`; return; }
+    $("#ptSub").textContent = [market.sample ? "예시 데이터" : "", portView === "notice" ? "" : "거래는 Star Citizen 인게임에서 해요"].filter(Boolean).join(" · ");
+    const list = (market.shops || []).filter(s => isPrivate(s) === (portView === "private"));
+    if (portView === "shop") cards.innerHTML = list.map(shopCard).join("");
+    else if (portView === "private") body.innerHTML = `<div class="pt-list private"><p class="pt-intro">초대받은 분을 위한 상점 공간이에요. 지금은 누구나 볼 수 있어요.</p><div class="pt-cards">${list.map(shopCard).join("")}</div></div>`;
+    else body.innerHTML = `<div class="pt-list pt-panel">${(market.notices || []).map(n => `
+      <div class="pt-row"><i>${esc(n.tag)}</i><div><b>${esc(n.title)}</b><p>${esc(n.body)}</p></div><time>${esc(n.date)}</time></div>`).join("")}</div>`;
+  }
+  function showPort(view) {
+    portView = view; renderPort();
+    window.scrollTo({ top: 0 });
   }
   async function loadMarket() {
     if (market) return;
     try {
-      market = await (await fetch("data/market.json", { cache: "no-cache" })).json();
-      renderMarket();
+      const r = await fetch("data/market.json", { cache: "no-cache" });
+      market = await r.json();
+      renderPort();
     } catch (_) {
-      shopList.innerHTML = `<p class="msg err">상점 정보를 불러오지 못했어요.</p>`;
+      $("#ptCards").innerHTML = $("#ptBody").innerHTML = `<p class="msg err">상점 정보를 불러오지 못했어요.</p>`;
     }
   }
   function openShop(id) {
     const s = (market && market.shops || []).find(x => String(x.id) === String(id));
     if (!s) return;
-    if (s.status === "pending" || s.status === "private") {
+    if (s.status === "pending") {
       open(`<div class="sd-kind">${esc(s.kind)}</div><h2>${esc(s.name)}</h2>
-        <p class="sub">${s.status === "pending" ? (s.private ? "프라이빗 상점 입점 대기 중이에요. " : "입점 대기 중이에요. ") + "입점이 확정되면 품목과 가격이 이곳에 공개돼요. 입점 문의: @MNJN_VENUS_CO" : "프라이빗 상점이에요. 초대받은 분만 이용할 수 있어요."}</p>`);
+        <p class="sub">입점 대기 중이에요. 입점이 확정되면 품목과 가격이 이곳에 공개돼요. 입점 문의: @MNJN_VENUS_CO</p>`);
       return;
     }
     open(`<div class="sd-kind">${esc(s.kind)}</div>
       <h2>${esc(s.name)}</h2>
+      ${s.owner ? `<p class="pt-who">상인 ${esc(s.owner)}</p>` : ""}
       <p class="sub">${esc(s.note)}</p>
       <div class="sd-table"><div><span>품목</span><span>가격 (aUEC)</span></div>
         ${(s.items || []).map(it => `<div><span>${esc(it.n)}</span><b>${esc(it.p)}</b></div>`).join("")}</div>
       <p class="sub">${esc(s.hours)}</p>`);
   }
-  shopList.addEventListener("click", e => {
-    const b = e.target.closest(".scard");
-    if (b) openShop(b.dataset.id);
+  shop.addEventListener("click", e => {
+    const c = e.target.closest(".pt-card");
+    if (c) return openShop(c.dataset.id);
+    const t = e.target.closest("[data-port]");
+    if (t) showPort(t.dataset.port);
   });
-
-  // 마우스로 끌어서 스크롤 (터치는 기본 스크롤을 써요). 5px 넘게 움직이면 드래그, 아니면 클릭이에요.
-  function enableDrag(el) {
-    let down = false, moved = false, sy = 0, st = 0;
-    el.addEventListener("pointerdown", e => {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
-      down = true; moved = false; sy = e.clientY; st = el.scrollTop;
-    });
-    window.addEventListener("pointermove", e => {
-      if (!down) return;
-      const dy = e.clientY - sy;
-      if (!moved && Math.abs(dy) > 5) { moved = true; el.classList.add("dragging"); }
-      if (moved) el.scrollTop = st - dy;
-    });
-    window.addEventListener("pointerup", () => { down = false; el.classList.remove("dragging"); });
-    el.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-  }
-  enableDrag(shopList);
-  enableDrag(noticeList);
+  shop.addEventListener("keydown", e => {
+    const t = e.target.closest(".pt-hs");
+    if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showPort(t.dataset.port); }
+  });
 
   // ---------- 금성 원 로비 (승무원 대화) ----------
   // 대사는 여기서 고쳐요. 선택 뒤 이어지는 대화는 구현 예정이에요.

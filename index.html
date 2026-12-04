@@ -236,34 +236,42 @@
     </div>
   </section>
 
-  <!-- 상점 페이지 -->
-  <section class="shop" id="shop" hidden>
-    <div class="shop-grid">
-      <section class="sp sp-about">
-        <h2>포구 상점이란?</h2>
-        <div class="sp-scroll">
+  <!-- 포구 상점: 포구 사진에서 상점·프라이빗 상점·공지로 들어가요 -->
+  <section class="port" id="shop" hidden>
+    <div id="ptHome">
+      <div class="pt-scene">
+        <img src="img/port_bg.webp" alt="청해진 포구">
+        <svg viewBox="0 0 2576 1449"><g class="pt-hs shop" data-port="shop" tabindex="0" role="button" aria-label="포구 상점"><polygon points="384,480 587,452 1086,520 1094,996 690,1083 399,848"/><polygon points="1398,417 2073,444 2056,788 1839,835 1378,697"/><g class="pt-tag" transform="translate(850 775)"><rect x="-115" y="-30" width="230" height="60" rx="30"/><text y="11">포구 상점</text></g><g class="pt-tag" transform="translate(1720 620)"><rect x="-115" y="-30" width="230" height="60" rx="30"/><text y="11">포구 상점</text></g></g><g class="pt-hs private" data-port="private" tabindex="0" role="button" aria-label="프라이빗 상점"><polygon points="1105,563 1232,555 1236,745 1116,750"/><g class="pt-tag" transform="translate(1222 722)"><rect x="-115" y="-30" width="230" height="60" rx="30"/><text y="11">프라이빗 상점</text></g></g><g class="pt-hs notice" data-port="notice" tabindex="0" role="button" aria-label="공지 보기"><polygon points="1233,505 1384,505 1384,611 1233,611"/><g class="pt-tag" transform="translate(1309 467)"><rect x="-115" y="-30" width="230" height="60" rx="30"/><text y="11">공지 보기</text></g></g></svg>
+      </div>
+      <div class="pt-mob">
+        <button type="button" data-port="shop">포구 상점</button>
+        <button type="button" data-port="private">프라이빗</button>
+        <button type="button" data-port="notice">공지</button>
+      </div>
+    </div>
+    <div class="pt-page" id="ptPage" hidden>
+      <div class="pt-head"><button type="button" data-port="port">← 포구로</button><h2 id="ptTitle"></h2><span id="ptSub"></span></div>
+      <div class="pt-two" id="ptShops">
+        <aside class="pt-panel pt-about">
+          <h2>포구 상점이란?</h2>
+        <div>
           <p class="lead">청해진(Drake Kraken Privateer)에 입점한 상점들이 모여 있는 포구예요. 이 사이트에서는 상점 정보만 보여 드리고, 실제 구매와 거래는 모두 Star Citizen 인게임에서 이루어져요. 패드에 착륙한 뒤 선체 안쪽 상점가에서 필요한 물건을 사고팔 수 있어요.</p>
           <ol class="steps">
             <li><span>1</span>패드를 눌러 착륙을 요청해요</li>
-            <li><span>2</span>오른쪽 상점 칸에서 둘러볼 상점을 골라요</li>
+            <li><span>2</span>상점 목록에서 둘러볼 상점을 골라요</li>
             <li><span>3</span>인게임에서 상점 주인과 직접 거래해요</li>
             <li><span>4</span>거래가 끝나면 이륙을 신고해요</li>
           </ol>
           <p class="fine">이 사이트에서는 결제나 주문이 이루어지지 않아요. 시세와 품목은 상점 주인이 직접 입력해서 실제 인게임 가격과 다를 수 있으니, 거래 전에 인게임에서 한 번 더 확인해 주세요.</p>
-          <hr class="sp-hr">
+          <hr class="pt-hr">
           <p class="lore">청해진은 바다를 오가는 상인과 선원을 지켜 주던 신라의 옛 무역 기지에서 따온 이름이에요.</p>
           <p class="lore">금성상회의 크라켄 프라이베이티어는 그 이름을 달고 우주를 떠다니는 포구가 되었어요. 항해에 지친 이들이 쉬어 가고, 물건을 사고파는 곳이에요.</p>
           <p class="lore">착륙을 요청하고 패드에 내리면 선체 안쪽 상점가에서 상점 주인들과 직접 거래할 수 있어요.</p>
         </div>
-      </section>
-      <section class="sp sp-notice">
-        <h2>공지사항</h2>
-        <div class="sp-scroll drag" id="noticeList"></div>
-      </section>
-      <section class="sp sp-shops">
-        <div class="sp-head"><h2>입점 상점</h2><span id="shopHint">칸을 누르거나 위아래로 끌어서 둘러보세요</span></div>
-        <div class="sp-scroll drag" id="shopList"></div>
-      </section>
+        </aside>
+        <div class="pt-cards" id="ptCards"></div>
+      </div>
+      <div id="ptBody"></div>
     </div>
   </section>
 </main>

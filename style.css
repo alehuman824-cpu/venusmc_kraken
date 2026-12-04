@@ -87,48 +87,12 @@ main{padding:10px 10px 0}
 .hint[hidden]{display:none}
 .hint b{color:var(--gold2)}
 
-/* 상점 페이지: 첫 화면과 같은 크기의 칸 안에 가로 2:3:3으로 꽉 채워요 */
-.shop{max-width:1500px;margin:0 auto;aspect-ratio:2576/1449;box-sizing:border-box;padding:1.4%;
-  border:1px solid var(--gold);border-radius:10px;overflow:hidden;
-  background:linear-gradient(180deg,#0b1426 0%,#04070e 100%)}
-.shop[hidden]{display:none}
-.shop-grid{height:100%;display:grid;grid-template-columns:2fr 3fr 3fr;gap:16px}
-.sp{min-width:0;min-height:0;display:flex;flex-direction:column;box-sizing:border-box;
-  background:#0f1a33;border:1px solid var(--line);border-radius:14px;padding:18px}
-.sp h2{margin:0 0 12px;font-size:clamp(15px,1.3vw,19px);color:var(--gold2)}
-.sp-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px}
-.sp-head h2{margin:0}
-.sp-head span{font-size:12px;color:#9fb0cf}
-.sp-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2c3f6b transparent}
-.drag{cursor:grab}
-.drag.dragging{cursor:grabbing;user-select:none}
-.drag.dragging *{pointer-events:none}
 .lead{margin:0 0 14px;font-size:14px;line-height:1.75;color:#d6deee}
 .steps{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
 .steps li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:#d6deee}
 .steps span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1a1405;
   font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 .fine{margin:0;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;line-height:1.6;color:#9fb0cf}
-.notice{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid #1d2c52}
-.notice:first-child{border-top:none;padding-top:0}
-.ntag{flex:none;min-width:44px;text-align:center;font-size:12px;font-weight:700;border-radius:6px;padding:4px 6px;
-  background:#1d2c52;color:#cfe0ff}
-.ntag.recruit{background:var(--gold);color:#1a1405}
-.ntag.sample{background:#26365c;color:#aab6d3}
-.notice .nb{min-width:0;flex:1}
-.notice .nt{font-size:15px;font-weight:700;color:#eef2fb;line-height:1.4}
-.notice .nx{font-size:13px;line-height:1.6;color:#aab6d3;margin-top:4px}
-.notice .nd{flex:none;font-size:12px;color:#8393b5}
-.shop-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:4px 2px 4px}
-.scard{aspect-ratio:1/1;box-sizing:border-box;text-align:left;padding:clamp(10px,1.1vw,16px);border-radius:12px;
-  border:1px solid #2c3f6b;background:linear-gradient(160deg,#16264a,#0b1630);color:var(--ink);
-  display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s,border-color .15s}
-.scard:hover{border-color:var(--gold2);transform:translateY(-2px)}
-.scard .k{font-size:12px;color:var(--gold);font-weight:700}
-.scard .n{font-size:clamp(15px,1.3vw,19px);font-weight:800;line-height:1.3;color:#f4f7fd}
-.scard .i{display:block;font-size:12px;color:#aab6d3}
-.scard .p{display:block;font-size:clamp(13px,1.1vw,16px);font-weight:800;color:var(--gold2);margin-top:2px}
-.chip{display:inline-block;margin-left:8px;font-size:11px;font-weight:400;color:#aab6d3;border:1px solid var(--line);border-radius:999px;padding:2px 8px}
 .sd-kind{font-size:12px;color:var(--gold);font-weight:700}
 .sd-table{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0}
 .sd-table div{display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-top:1px solid #1d2c52;font-size:15px}
@@ -178,12 +142,6 @@ body.on-stage .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 
 body.on-stage .dock .hint{pointer-events:auto}
 body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #000,0 0 8px #000}
 @media (max-width:900px){body.on-stage footer{padding-right:12px}:root{--bar:120px}}
-@media (max-width:900px){
-  .shop{aspect-ratio:auto;padding:10px}
-  .shop-grid{height:auto;grid-template-columns:1fr}
-  .sp-scroll{overflow:visible}
-  .drag{cursor:auto}
-}
 @media (max-width:640px){
   .brand p{font-size:10px}
   .brand p .sep{display:none}
@@ -191,17 +149,12 @@ body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #
   .actions button{padding:7px 10px;font-size:13px}
 }
 
-.scard.pending{opacity:.6;border-style:dashed}
-.scard.private{border-color:#7b6bd6;background:linear-gradient(160deg,#1d1a3f,#121432)}
-.scard .badge{font-style:normal;font-size:11px;margin-left:6px;padding:1px 7px;border-radius:999px;background:#3a3478;color:#d9d3ff}
 
 .brand-home{color:inherit;text-decoration:none;cursor:pointer;display:inline-block}
 .brand-logo{line-height:0}
 .brand-home:hover{opacity:.85}
 .brand-home:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:6px}
-.scard.pending.private{opacity:.85;border-color:#7b6bd6}
 
-.sp-hr{border:0;border-top:1px solid var(--line,#2c3f6b);margin:16px 0 4px;opacity:.8}
 .lore{margin:10px 0 0;font-size:13px;line-height:1.75;color:#c3cde6}
 
 /* ---------- 금성 원 로비 (승무원 대화) ---------- */
@@ -344,3 +297,60 @@ body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #
 
 /* 청해진 만남의 장소 */
 .meet-title{position:absolute;left:2cqw;top:2cqh;z-index:3;margin:0;padding:.8cqh 1.4cqw;background:rgba(29,35,55,.85);border:1px solid #b69a75;border-radius:6px;color:#e7d3ae;font-size:clamp(13px,2.4cqh,22px)}
+
+/* ---------- 포구 상점 ---------- */
+.port{max-width:1500px;margin:0 auto}
+.port[hidden],.port [hidden]{display:none}
+.pt-scene{position:relative;border:1px solid var(--gold);border-radius:10px;overflow:hidden;line-height:0}
+.pt-scene img{width:100%}
+.pt-scene svg{position:absolute;inset:0;width:100%;height:100%}
+.pt-hs{cursor:pointer;outline:none}
+.pt-hs polygon{fill:transparent;stroke:none}
+.pt-hs:focus-visible .pt-tag rect{stroke:#fff}
+.pt-tag{opacity:.9}
+.pt-tag rect{fill:#0b1426;stroke:#d4af5a;stroke-width:2}
+.pt-tag text{fill:#f0d58a;font-size:30px;font-weight:700;text-anchor:middle}
+.pt-mob{display:none;gap:8px;margin-top:10px}
+.pt-mob button{flex:1}
+.pt-page{border:1px solid var(--gold);border-radius:10px;padding:20px;aspect-ratio:2576/1449;
+  background:linear-gradient(rgba(5,9,18,.88),rgba(5,9,18,.96)),url(img/port_bg.webp) center/cover}
+.pt-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.pt-head h2{margin:0;color:var(--gold2)}
+.pt-head span{margin-left:auto;color:var(--mute);font-size:12px}
+.pt-panel{background:rgba(11,20,38,.85);border:1px solid var(--line);border-radius:12px;padding:18px}
+.pt-two{display:grid;grid-template-columns:minmax(260px,1fr) 3fr;gap:16px}
+.pt-about h2{margin:0 0 10px;font-size:18px;color:var(--gold2)}
+.pt-about .lead,.pt-about .steps li,.pt-about .lore{font-size:13px}
+.pt-about .steps{gap:6px}
+.pt-hr{border:0;border-top:1px solid var(--line);margin:16px 0 4px}
+.pt-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.pt-two .pt-cards{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr}
+.pt-card{display:flex;flex-direction:column;gap:6px;min-height:200px;padding:16px;text-align:left;border-radius:12px;background:#0b1426}
+.pt-two .pt-card{min-height:0}
+.pt-card small{color:var(--gold);font-size:13px}
+.pt-card b{font-size:23px;line-height:1.35}
+.pt-card em{margin-top:auto;font-style:normal;font-size:13px;color:#aab6d3}
+.pt-card em span{display:block}
+.pt-card em span+span{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.pt-card strong{color:var(--gold2)}
+.pt-card.pending{border-style:dashed;opacity:.7}
+.pt-who{color:#8fb4ff;font-size:13px}
+.pt-list{max-width:900px;margin:0 auto}
+.pt-list.private .pt-card{border-color:#7b6bd6;background:#17163a}
+.pt-intro{color:#c9c2f5}
+.pt-row{display:flex;gap:14px;padding:16px 0;border-top:1px solid #1d2c52}
+.pt-row:first-child{border-top:0}
+.pt-row i{flex:none;align-self:flex-start;font-style:normal;font-size:12px;color:var(--gold2);border:1px solid var(--gold);border-radius:999px;padding:2px 12px}
+.pt-row p{margin:5px 0 0;color:#aab6d3;font-size:14px;line-height:1.6}
+.pt-row time{margin-left:auto;color:#8393b5;font-size:12px}
+@media (max-width:1100px){
+  .pt-page{aspect-ratio:auto}
+  .pt-two .pt-cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(230px,auto)}
+}
+@media (max-width:800px){
+  .pt-page{padding:12px}
+  .pt-two{grid-template-columns:1fr}
+  .pt-about{order:2}
+  .pt-head span{display:none}
+}
+@media (max-width:700px){.pt-mob{display:flex}.pt-tag{display:none}}

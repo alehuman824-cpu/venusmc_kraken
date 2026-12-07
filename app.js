@@ -581,7 +581,7 @@
     clearInterval(cmTimer); cmFull = pages[cmPage]; cmText.textContent = ""; cmTyping = true;
     if (s.card) { if (cmCardImg.getAttribute("src") !== s.card) { cmCardImg.src = s.card; cmCard.hidden = true; void cmCard.offsetWidth; } cmCard.hidden = false; }
     else cmCard.hidden = true;
-    cmNav.hidden = pages.length < 2; cmPrev.disabled = cmPage === 0; cmNext.disabled = last;
+    cmNav.hidden = pages.length < 2; cmChoices.classList.toggle("with-nav", pages.length > 1); cmPrev.disabled = cmPage === 0; cmNext.disabled = last;
     cmChoices.innerHTML = "";
     if (last) s.choices.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.dataset.next = c.next; b.textContent = c.label; cmChoices.appendChild(b); });
     let i = 0;

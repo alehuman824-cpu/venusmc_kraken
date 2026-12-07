@@ -384,7 +384,8 @@ body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #
 .cheonma .lobby-choices button{background:rgba(20,34,74,.92);border-color:#d4af5a}
 .cheonma .lobby-choices button:hover{background:#d4af5a;color:#0c1838}
 .cheonma .lobby-more{color:rgba(240,213,138,.8)}
-.cheonma .cm-nav{left:2.4cqw;right:auto;gap:.8cqw}
+.cheonma .cm-nav{right:1.6cqw;left:auto;gap:.8cqw}
+.cheonma .lobby-choices.with-nav{right:calc(1.6cqw + 2 * max(4.4cqh,26px) + 2.4cqw)}
 .cheonma .lobby-nav button{background:rgba(20,34,74,.92);border-color:#d4af5a}
 .cheonma .lobby-nav button:hover:not(:disabled){background:#d4af5a;color:#0c1838}
 .cm-beta{position:absolute;right:1.6cqw;top:-2cqh;padding:.45cqh 1.2cqw;background:#14224a;border:1px dashed #d4af5a;color:#f0d58a;font-size:clamp(11px,1.7cqh,16px);border-radius:2px;letter-spacing:.04em}

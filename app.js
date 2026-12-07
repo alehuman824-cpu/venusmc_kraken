@@ -267,6 +267,7 @@
   $("#fabBack").addEventListener("click", goBack);
   // 홈 버튼: 첫 화면으로 돌아가며 페이지를 새로고침해요
   $("#fabHome").addEventListener("click", () => { go("home"); location.reload(); });
+  $("#btnIntro").addEventListener("click", () => go("intro"));
   $("#btnShop").addEventListener("click", () => go("shop"));
   $("#btnDiscord").addEventListener("click", () => { dcFromHeader = true; go("discord"); });
   // 첫 화면의 금성을 누르면 금성상회 소개 페이지로

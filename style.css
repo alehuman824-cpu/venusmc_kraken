@@ -466,3 +466,7 @@ body[data-msg="D"] .fmsg .txt{font-size:clamp(16px,1.6vw,22px);font-weight:600;t
 .story-body p.q{padding-left:14px;border-left:2px solid #5f552f;color:#f3ecd8}
 .story-body p.soon{font-size:13px;letter-spacing:.15em;color:#a89f88}
 @media (max-width:640px){.story-hero{min-height:300px;padding:14px}.story-cap h4{font-size:26px}.story-chips .chip{min-width:40px;height:40px}}
+
+/* 상단 버튼: 상회 소개(상징 이미지 포함) */
+.btn-ico{display:inline-flex;align-items:center;gap:7px}
+.btn-ico img{width:22px;height:22px;flex:none}

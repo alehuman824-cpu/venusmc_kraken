@@ -554,7 +554,13 @@
   // 대사·선택지·이미지는 여기서 고쳐요. next = 눌렀을 때 이동할 단계, card = 왼쪽 위에 띄울 이미지(없으면 null)
   const CM = {
     greet: { text: "어서 오세요. 금성상회 사공 천마입니다. 금성상회의 무역선 Hull C에 오신 것을 환영합니다.\n궁금하신 내용이 있으시면 언제든 여쭤봐주세요.", card: null,
-      choices: [{ next: "price", label: "> 5일장 시세표는 뭐에요?" }, { next: "route", label: "> 추천하는 무역 루트가 있나요?" }] },
+      choices: [{ next: "ref", label: "> 무역로를 짤 때 참고하는 게 있나요?" }, { next: "route", label: "> 추천 무역로가 있나요?" }, { next: "price", label: "> 5일장 시세표가 있다면서요?" }] },
+    // pages가 있으면 ◀ ▶ 로 넘겨 보고, 마지막 쪽에서만 choices가 나와요
+    ref: { card: null, pages: [
+        "무역로는 UEX를 참고해서 짜고 있어요.\nUEX 시세는 플레이어들이 직접 제보한 값이라, 오래됐거나 잘못 올라온 제보도 있을 수 있어요.\n제보 시각과 신뢰도를 같이 보시고, 거래 직전에는 실시간 시세를 꼭 다시 확인해 주세요.",
+        "인기가 많은 품목은 재고 변동이 특히 심해요. 라라나이트, 의료품, 금이 그래요.\nUEX에서 보고 갔는데 가격, 재고, 수요량이 다를 수 있는 점은 고려해야 해요.",
+        "스탠턴은 거대 기업들이 지배하고 치안이 유지돼서, 비교적 안전하게 무역할 수 있어요.\n반면 파이로는 무법지대라 스테이션 근처도 안전하지 않아요.\n닉스도 최근 해적과 반둘의 활동이 늘면서 점점 위험해지고 있어요."],
+      choices: [{ next: "greet", label: "> 처음으로" }] },
     price: { text: "5일장 장부는 닷새마다 UEX 제보 시세로 뽑는 품목별 순위표예요.\n마진율, SCU당 이익, 유동성, 가격 안정성을 합친 점수 순으로 줄을 세웠어요.", card: "img/cm_ledger.webp",
       choices: [{ next: "trust", label: "> 신뢰도가 뭐에요?" }, { next: "greet", label: "> 처음으로" }] },
     trust: { text: "신뢰도는 UEX 제보가 얼마나 최근인지를 알려 드려요.\n높음은 24시간 이내 제보, 보통은 72시간 이내 제보예요.\n거래 직전에는 UEX 실시간 시세를 꼭 확인해 주세요.", card: "img/cm_ledger.webp",
@@ -566,17 +572,23 @@
   };
   const cmText = $("#cmText"), cmChoices = $("#cmChoices"), cmCard = $("#cmCard"), cmCardImg = $("#cmCardImg");
   const cmLight = $("#cmLightbox"), cmLightImg = $("#cmLightImg");
-  let cmTimer = null, cmFull = "", cmTyping = false, cmKey = "greet";
+  const cmNav = $("#cmNav"), cmPrev = $("#cmPrev"), cmNext = $("#cmNext");
+  let cmTimer = null, cmFull = "", cmTyping = false, cmKey = "greet", cmPage = 0;
   function cmFinish() { clearInterval(cmTimer); cmText.textContent = cmFull; cmTyping = false; }
-  function cmShow(key) {
-    cmKey = key; const s = CM[key];
-    clearInterval(cmTimer); cmFull = s.text; cmText.textContent = ""; cmTyping = true;
+  function cmShow(key, page) {
+    cmKey = key; cmPage = page || 0; const s = CM[key];
+    const pages = s.pages || [s.text], last = cmPage >= pages.length - 1;
+    clearInterval(cmTimer); cmFull = pages[cmPage]; cmText.textContent = ""; cmTyping = true;
     if (s.card) { if (cmCardImg.getAttribute("src") !== s.card) { cmCardImg.src = s.card; cmCard.hidden = true; void cmCard.offsetWidth; } cmCard.hidden = false; }
     else cmCard.hidden = true;
-    cmChoices.innerHTML = ""; s.choices.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.dataset.next = c.next; b.textContent = c.label; cmChoices.appendChild(b); });
+    cmNav.hidden = pages.length < 2; cmPrev.disabled = cmPage === 0; cmNext.disabled = last;
+    cmChoices.innerHTML = "";
+    if (last) s.choices.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.dataset.next = c.next; b.textContent = c.label; cmChoices.appendChild(b); });
     let i = 0;
     cmTimer = setInterval(() => { cmText.textContent = cmFull.slice(0, ++i); if (i >= cmFull.length) cmFinish(); }, 32);
   }
+  cmPrev.addEventListener("click", () => { if (cmPage > 0) cmShow(cmKey, cmPage - 1); });
+  cmNext.addEventListener("click", () => { const n = (CM[cmKey].pages || []).length; if (cmPage < n - 1) cmShow(cmKey, cmPage + 1); });
   function cmStart() { cmShow("greet"); }
   function cmStop() { clearInterval(cmTimer); cmTyping = false; cmLight.hidden = true; }
   $(".cm-dialog").addEventListener("click", e => { if (cmTyping && !e.target.closest("button")) cmFinish(); });

@@ -30,8 +30,38 @@
   ];
   // 패드 화면의 오른쪽 선체(엔진·본체): 누르면 포구 상점으로 가요. 패드보다 아래에 깔려 있어서 패드가 먼저 눌려요.
   const HULL_TOP = "1473,395 1559,382 1868,258 1963,249 1980,387 2401,430 2427,533 2530,567 2527,825 2427,834 2401,928 1980,928 1963,1134 1894,1134 1877,1014 1825,808 1585,808 1473,567";
+
+  // 헐C · 스콜피우스: 첫 화면 전용 클릭 영역 (viewBox 2576 x 1449)
+  const HULLC = "1664.3,549.4 1516.1,549.4 1516.1,562.8 1512.1,566.2 1482.5,565.5 1479.2,562.8 1479.2,549.4 1418.8,549.4 1418.1,583.0 1376.6,580.9 1371.9,585.6 1371.9,601.1 1356.4,610.5 1326.2,611.8 1310.8,646.7 1293.4,647.4 1261.8,666.8 1261.2,715.1 1270.6,723.2 1270.6,750.0 1222.3,782.2 1208.2,796.3 1204.8,815.7 1190.1,816.4 1190.1,878.1 1269.9,878.1 1269.9,864.7 1275.3,858.7 1314.2,838.5 1342.3,838.5 1343.0,854.6 1359.8,864.7 1359.8,878.1 1420.2,878.1 1420.2,864.7 1424.9,854.0 1467.8,856.0 1473.2,849.3 1473.8,834.5 1485.9,827.8 1518.8,826.5 1524.1,816.4 1524.1,804.3 1528.8,799.6 1565.7,799.6 1569.1,795.6 1569.1,780.8 1583.8,769.4 1585.9,700.4 1606.6,699.7 1620.1,694.3 1647.6,694.3 1671.7,680.9 1685.8,680.9 1685.8,593.7 1663.7,591.0";
+  const SC_POLY = [
+    "1401.4,252.9 1400.7,305.9 1396.0,326.7 1380.6,328.7 1380.6,373.0 1535.5,373.0 1535.5,309.9 1493.9,312.6 1489.2,303.2 1472.5,302.5 1467.1,290.5 1435.6,289.8 1432.9,252.9",
+    "1984.0,315.3 1983.3,368.3 1978.6,389.1 1963.2,391.1 1963.2,435.4 2118.1,435.4 2118.1,372.3 2076.6,375.0 2071.9,365.6 2055.1,364.9 2049.7,352.9 2018.2,352.2 2015.5,315.3",
+    "896.9,933.1 896.2,986.1 891.6,1006.9 876.1,1008.9 876.1,1053.2 1031.1,1053.2 1031.1,990.2 989.5,992.8 984.8,983.4 968.0,982.8 962.6,970.7 931.1,970.0 928.4,933.1",
+    "1359.1,1013.6 1358.4,1066.6 1353.8,1087.4 1338.3,1089.4 1338.3,1133.7 1493.3,1133.7 1493.3,1070.6 1451.7,1073.3 1447.0,1063.9 1430.2,1063.3 1424.8,1051.2 1393.3,1050.5 1390.6,1013.6"
+  ];
+  // 스콜피우스 교신: 기체마다 콜네임, 대사는 눌러서 랜덤으로 나와요 ({콜네임} = 호위 대상, 임시로 신라-1)
+  const TARGET_CALL = "신라-1";
+  const SC_CALLS = ["백호-1", "백호-2", "백호-3", "백호-4"];
+  const SC_LINES = [
+    "{콜네임}, 안전 운행 책임지고 호위하겠습니다.",
+    "{콜네임}, 호위 개시! 오늘도 무사히 모시겠습니다.",
+    "{콜네임}, 항로 이상 무. 마음 놓고 가세요.",
+    "{콜네임}, 목적지까지 끝까지 따라붙겠습니다.",
+    "{콜네임}, 안전 운행을 위해 저희가 최선을 다하겠습니다!",
+    "{콜네임}, 전방 클리어. 그대로 직진하세요.",
+    "{콜네임}, 오늘 항해도 무사 귀환이 목표입니다. 함께 가요!",
+    "{콜네임}, 호위기 전원 위치 이상 무. 출항 준비 완료입니다.",
+    "{콜네임}, 별빛 아래 안전 항해는 저희가 책임집니다!",
+    "{콜네임}, 레이더 이상 없음. 편안한 비행 되세요.",
+    "{콜네임}, 저희가 앞장서겠습니다. 뒤따라오세요.",
+    "{콜네임}, 어떤 상황에서도 곁을 지키겠습니다.",
+    "{콜네임}, 속도 유지하세요. 주변 경계는 저희가 합니다.",
+    "{콜네임}, 하늘길은 저희가 열어 두겠습니다.",
+    "{콜네임}, 무기 점검 완료. 오늘도 안전 운행 이상 없습니다."
+  ];
   const S_TEXT_MAX = 150; // 소형 패드 안에서 "사용중(핸들)"이 차지할 최대 가로 길이
 
+  const svgF = $("#svgFleet"), cheonma = $("#cheonma"), fMsg = $("#fMsg");
   const stage = $("#stage"), shop = $("#shop"), lobby = $("#lobby"), intro = $("#intro"), discord = $("#discord"), meet = $("#meet");
   const svgP = $("#svgPersp"), svgT = $("#svgTop"), svg8 = $("#svg890"), hint = $("#hint");
   let state = "home";
@@ -69,6 +99,11 @@
   function buildPersp() {
     svgP.innerHTML = "";
     svg8.innerHTML = "";
+    svgF.innerHTML = "";
+    if (state === "home") {
+      poly(svgF, HULLC, "hs ship", "MISC Hull C · 금성상회 사공 천마", () => go("cheonma"));
+      SC_POLY.forEach((pts, i) => poly(svgF, pts, "hs ship", "스콜피우스 " + SC_CALLS[i], () => sayScorpius(i)));
+    }
     if (state === "home") {
       poly(svg8, SHIP890, "hs ship", "금성 원 (890 JUMP)", () => go("z890"));
       poly(svgP, SHIP, "hs ship", "청해진(Drake Kraken Privateer)", () => go("zoom"));
@@ -134,7 +169,7 @@
   // 패드 화면 하단 안내줄: 정비·폐쇄(예정 포함)면 상태를 알려줘요
   const PADS_HINT = "<b>패드 번호</b>를 누르면 착륙·이륙 요청, 오른쪽 <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.";
   const HINTS = {
-    home: "<b>청해진(Drake Kraken Privateer)</b>은 착륙 신청과 포구 상점, <b>금성 원(890 JUMP)</b>은 디스코드 및 890 JUMP 소개, <b>금성</b>은 금성상회 안내를 확인할 수 있어요.",
+    home: "<b>청해진(Drake Kraken Privateer)</b>은 착륙 신청과 포구 상점, <b>금성 원(890 JUMP)</b>은 디스코드 및 890 JUMP 소개, <b>헐C</b>는 사공 천마, <b>금성</b>은 금성상회 안내를 확인할 수 있어요.",
     zoom: "<b>패드</b>를 누르면 착륙·이륙 요청, <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.",
     pads: PADS_HINT,
     z890: "왼쪽 <b>격납고 문</b>을 누르면 디스코드 채널 초대 링크로 이동하거나 복사할 수 있고, <b>선체</b>를 누르면 승무원 안내 페이지로 넘어가요."
@@ -158,11 +193,12 @@
 
   function go(next) {
     state = next;
-    const inShop = next === "shop", inLobby = next === "lobby", inIntro = next === "intro", inDiscord = next === "discord", inMeet = next === "meet";
-    meet.hidden = !inMeet;
-    stage.hidden = inShop || inLobby || inIntro || inDiscord || inMeet; shop.hidden = !inShop; lobby.hidden = !inLobby; intro.hidden = !inIntro; discord.hidden = !inDiscord;
-    if (!inShop && !inLobby && !inIntro && !inDiscord && !inMeet) { stage.dataset.state = next; }
-    document.body.classList.toggle("on-stage", !(inShop || inLobby || inIntro || inDiscord || inMeet));
+    const inShop = next === "shop", inLobby = next === "lobby", inIntro = next === "intro", inDiscord = next === "discord", inMeet = next === "meet", inCheonma = next === "cheonma";
+    meet.hidden = !inMeet; cheonma.hidden = !inCheonma;
+    stage.hidden = inShop || inLobby || inIntro || inDiscord || inMeet || inCheonma; shop.hidden = !inShop; lobby.hidden = !inLobby; intro.hidden = !inIntro; discord.hidden = !inDiscord;
+    if (!inShop && !inLobby && !inIntro && !inDiscord && !inMeet && !inCheonma) { stage.dataset.state = next; }
+    document.body.classList.toggle("on-stage", !(inShop || inLobby || inIntro || inDiscord || inMeet || inCheonma));
+    hideMsg();
     if (inLobby) lobbyStart(); else lobbyStop();
     $("#navfab").hidden = next === "home";
     showHint();
@@ -172,6 +208,42 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+
+  // ---------- 스콜피우스 교신 메시지 ----------
+  // 표시 방식 4가지(A 토스트 / B 말풍선 / C 무전 교신창 / D 자막). 주소 뒤에 ?msg=A~D 로 바꿔 볼 수 있어요.
+  const MSG_STYLE = (new URLSearchParams(location.search).get("msg") || "C").toUpperCase();
+  document.body.dataset.msg = "ABCD".includes(MSG_STYLE) ? MSG_STYLE : "C";
+  let msgTimer = null, typeTimer = null, lastLine = -1;
+  function hideMsg() {
+    clearTimeout(msgTimer); clearInterval(typeTimer);
+    fMsg.classList.remove("show");
+    setTimeout(() => { if (!fMsg.classList.contains("show")) fMsg.hidden = true; }, 380);
+  }
+  function sayScorpius(i) {
+    let n; do { n = Math.floor(Math.random() * SC_LINES.length); } while (n === lastLine && SC_LINES.length > 1);
+    lastLine = n;
+    const text = SC_LINES[n].replace("{콜네임}", TARGET_CALL);
+    fMsg.querySelector(".who").textContent = SC_CALLS[i];
+    const txt = fMsg.querySelector(".txt");
+    clearTimeout(msgTimer); clearInterval(typeTimer);
+    fMsg.hidden = false;
+    if (document.body.dataset.msg === "B") {
+      const r = svgF.getBoundingClientRect(), W = 2576, H = 1449;
+      const xs = SC_POLY[i].split(" ").map(s => s.split(",").map(Number));
+      const cx = r.left + (Math.min(...xs.map(p => p[0])) + Math.max(...xs.map(p => p[0]))) / 2 / W * r.width;
+      const top = r.top + Math.min(...xs.map(p => p[1])) / H * r.height;
+      const half = 150, x = Math.max(half + 8, Math.min(innerWidth - half - 8, cx));
+      fMsg.style.left = x + "px"; fMsg.style.top = (top - 8) + "px";
+      fMsg.style.setProperty("--tail", (150 + (cx - x)) + "px");
+    } else { fMsg.style.left = fMsg.style.top = ""; }
+    if (document.body.dataset.msg === "C") {   // 무전: 한 글자씩
+      let k = 0; txt.textContent = "";
+      typeTimer = setInterval(() => { txt.textContent = text.slice(0, ++k); if (k >= text.length) clearInterval(typeTimer); }, 28);
+    } else txt.textContent = text;
+    fMsg.classList.remove("show"); void fMsg.offsetWidth; fMsg.classList.add("show");
+    msgTimer = setTimeout(hideMsg, 4500);
+  }
+
   function goBack() {
     if (state === "pads") go("zoom");
     else if (state === "shop" && portView !== "port") showPort("port");
@@ -179,6 +251,7 @@
     else if (state === "z890") go("home");
     else if (state === "discord") go(dcFromHeader ? "home" : "z890");
     else if (state === "lobby") go("z890");
+    else if (state === "cheonma") go("home");
     else go("home");
   }
   // 화면 안쪽 뒤로 버튼 (상단 헤더의 뒤로와 같은 동작)

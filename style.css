@@ -364,7 +364,15 @@ body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #
 
 /* ---------- 헐C · 스콜피우스 (첫 화면 전용) ---------- */
 #wFleet img{inset:auto;object-fit:fill}
-.stage:not([data-state="home"]) #wFleet{opacity:0;pointer-events:none;transform:scale(.96)}
+.stage:not([data-state="home"]):not([data-state="zhc"]) #wFleet{opacity:0;pointer-events:none;transform:scale(.96)}
+/* 헐C 확대: 헐C를 화면 한가운데로 키우고 나머지 함선은 빠져요 */
+#wFleet{transform-origin:55.8% 49.3%}
+.stage[data-state="zhc"] #wFleet{transform:translate(-5.8%,.7%) scale(3.55)}
+#wFleet img.sc{transition:opacity .6s}
+.stage[data-state="zhc"] #wFleet img.sc{opacity:0}
+.stage[data-state="zhc"] .space{transform:scale(1.08)}
+.stage[data-state="zhc"] .venus{transform:translate(260%,-170%) scale(1.5);opacity:0}
+.stage[data-state="zhc"] #wPersp,.stage[data-state="zhc"] #w890,.stage[data-state="zhc"] #wTop{opacity:0;pointer-events:none}
 #svgFleet .hs{cursor:pointer}
 
 /* 헐C 임시 화면 */

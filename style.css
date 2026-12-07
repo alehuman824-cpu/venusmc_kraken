@@ -432,3 +432,27 @@ body[data-msg="D"] .fmsg .txt{font-size:clamp(16px,1.6vw,22px);font-weight:600;t
 .hangar[hidden]{display:none}
 .hangar h2{margin:0;padding:.5em 1.2em;font-size:clamp(22px,4vw,40px);letter-spacing:.08em;color:var(--gold2);
   background:rgba(11,20,38,.78);border:1px solid var(--gold);border-radius:12px;text-shadow:0 2px 8px #000}
+
+/* 금성상회 스토리 */
+.story{margin-top:18px}
+.story-hero{position:relative;min-height:340px;box-sizing:border-box;padding:18px;border:1px solid #5f552f;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+  background:#0b1426 var(--bg,none) center/cover no-repeat}
+.story-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,20,38,.88),rgba(11,20,38,.4) 60%,rgba(11,20,38,.12)),linear-gradient(0deg,rgba(11,20,38,.88),rgba(11,20,38,0) 55%)}
+.story-hero.plain{background:radial-gradient(circle at 80% 20%,rgba(216,178,90,.16),rgba(11,20,38,0) 55%),linear-gradient(#122040,#0b1426)}
+.story-hero.plain::before{display:none}
+.story-chips,.story-cap{position:relative}
+.story-chips{display:flex;flex-wrap:wrap;gap:8px}
+.story-chips .chip{min-width:44px;height:44px;padding:0;border:1px solid #d8b25a;border-radius:50%;background:rgba(11,20,38,.72);color:#f0d58a;font:900 16px "Noto Serif KR",serif}
+.story-chips .chip.pill{border-radius:22px;padding:0 18px;font-size:15px}
+.story-chips .chip.locked{border-style:dashed;border-color:rgba(216,178,90,.45);color:#a39b86;background:rgba(11,20,38,.5)}
+.story-chips .chip.on{background:#f0d58a;border-color:#f0d58a;color:#1a1405}
+.story-chips .chip:focus-visible{outline:2px solid #f0d58a;outline-offset:2px}
+.story-cap .kick{font-size:12px;letter-spacing:.2em;color:#f0d58a}
+.story-cap h4{margin:8px 0 0;font:900 34px/1.25 "Noto Serif KR",serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.story-body{max-width:44em;margin:22px auto 6px 0;color:#ece6d6}
+.story-body h5{margin:26px 0 0;font:700 19px "Noto Serif KR",serif;color:#d8b25a}
+.story-body h5:first-child{margin-top:0}
+.story-body p{margin:12px 0 0;font-size:16px;line-height:1.9;word-break:keep-all}
+.story-body p.q{padding-left:14px;border-left:2px solid #5f552f;color:#f3ecd8}
+.story-body p.soon{font-size:13px;letter-spacing:.15em;color:#a89f88}
+@media (max-width:640px){.story-hero{min-height:300px;padding:14px}.story-cap h4{font-size:26px}.story-chips .chip{min-width:40px;height:40px}}

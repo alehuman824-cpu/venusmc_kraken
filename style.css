@@ -460,7 +460,7 @@ body[data-msg="D"] .fmsg .txt{font-size:clamp(16px,1.6vw,22px);font-weight:600;t
 .story-chips .chip:focus-visible{outline:2px solid #f0d58a;outline-offset:2px}
 .story-cap .kick{font-size:12px;letter-spacing:.2em;color:#f0d58a}
 .story-cap h4{margin:8px 0 0;font:900 34px/1.25 "Noto Serif KR",serif;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.story-body{max-width:44em;margin:22px auto 6px 0;color:#ece6d6}
+.story-body{margin:22px 0 6px;color:#ece6d6}
 .story-body h5{margin:26px 0 0;font:700 19px "Noto Serif KR",serif;color:#d8b25a}
 .story-body h5:first-child{margin-top:0}
 .story-body p{margin:12px 0 0;font-size:16px;line-height:1.9;word-break:keep-all}

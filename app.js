@@ -39,8 +39,7 @@
     "896.9,933.1 896.2,986.1 891.6,1006.9 876.1,1008.9 876.1,1053.2 1031.1,1053.2 1031.1,990.2 989.5,992.8 984.8,983.4 968.0,982.8 962.6,970.7 931.1,970.0 928.4,933.1",
     "1359.1,1013.6 1358.4,1066.6 1353.8,1087.4 1338.3,1089.4 1338.3,1133.7 1493.3,1133.7 1493.3,1070.6 1451.7,1073.3 1447.0,1063.9 1430.2,1063.3 1424.8,1051.2 1393.3,1050.5 1390.6,1013.6"
   ];
-  // 스콜피우스 교신: 기체마다 콜네임, 대사는 눌러서 랜덤으로 나와요 ({콜네임} = 호위 대상, 임시로 신라-1)
-  const TARGET_CALL = "신라-1";
+  // 스콜피우스 교신: 기체마다 콜네임, 대사는 눌러서 랜덤으로 나와요 ({콜네임} = 말하는 기체 자신의 콜네임)
   const SC_CALLS = ["백호-1", "백호-2", "백호-3", "백호-4"];
   const SC_LINES = [
     "{콜네임}, 안전 운행 책임지고 호위하겠습니다.",
@@ -222,7 +221,7 @@
   function sayScorpius(i) {
     let n; do { n = Math.floor(Math.random() * SC_LINES.length); } while (n === lastLine && SC_LINES.length > 1);
     lastLine = n;
-    const text = SC_LINES[n].replace("{콜네임}", TARGET_CALL);
+    const text = SC_LINES[n].replace("{콜네임}", SC_CALLS[i]);
     fMsg.querySelector(".who").textContent = SC_CALLS[i];
     const txt = fMsg.querySelector(".txt");
     clearTimeout(msgTimer); clearInterval(typeTimer);

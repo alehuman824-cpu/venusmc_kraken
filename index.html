@@ -247,9 +247,20 @@
   </section>
 
 
-  <!-- 헐C: 금성상회 사공 천마 (임시 화면) -->
-  <section class="cheonma" id="cheonma" hidden>
-    <h2>금성상회 사공 천마</h2>
+  <!-- 헐C: 금성상회 사공 천마 (선체를 누르면 넘어와요) -->
+  <section class="lobby cheonma" id="cheonma" hidden>
+    <div class="lobby-in">
+      <img class="lobby-bg" src="img/hullc_cabin.webp" alt="Hull C 조종실 · 금성상회 사공 천마">
+      <div class="lobby-dialog cm-dialog">
+        <div class="lobby-name">천마</div>
+        <div class="lobby-text" id="cmText"></div>
+        <div class="lobby-more" id="cmMore">▼ 이후 대화는 구현 예정이에요</div>
+        <div class="lobby-choices" id="cmChoices">
+          <button type="button" data-q="price">&gt; 5일장 시세표는 뭐에요?</button>
+          <button type="button" data-q="route">&gt; 추천하는 무역 루트가 있나요?</button>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- 포구 상점: 포구 사진에서 상점·프라이빗 상점·공지로 들어가요 -->

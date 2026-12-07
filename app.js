@@ -206,6 +206,7 @@
     document.body.classList.toggle("on-stage", !(inShop || inLobby || inIntro || inDiscord || inMeet || inCheonma));
     hideMsg();
     if (inLobby) lobbyStart(); else lobbyStop();
+    if (inCheonma) cmStart(); else cmStop();
     $("#navfab").hidden = next === "home";
     showHint();
     buildPersp();
@@ -546,6 +547,23 @@
     lbSteps = ["greet"]; lbPos = 0; lbShow(true);
   }
   function lobbyStop() { clearInterval(lbTimer); lbTyping = false; }
+  // ---------- 헐C 사공 천마 대화 ----------
+  // 대사는 여기서 고쳐요. 선택지 뒤 이어지는 대화는 구현 예정이에요.
+  const CM_GREET = "어서 오세요. 금성상회 사공 천마입니다. 금성상회의 무역선 Hull C에 오신 것을 환영합니다.\n궁금하신 내용이 있으시면 언제든 여쭤봐주세요.";
+  const CM_PENDING = "그 내용은 아직 준비 중이에요.";
+  const cmText = $("#cmText"), cmMore = $("#cmMore"), cmChoices = $("#cmChoices");
+  let cmTimer = null, cmFull = "", cmTyping = false;
+  function cmFinish() { clearInterval(cmTimer); cmText.textContent = cmFull; cmTyping = false; cmMore.classList.add("show"); }
+  function cmSay(text) {
+    clearInterval(cmTimer); cmFull = text; cmText.textContent = ""; cmTyping = true; cmMore.classList.remove("show");
+    let i = 0;
+    cmTimer = setInterval(() => { cmText.textContent = cmFull.slice(0, ++i); if (i >= cmFull.length) cmFinish(); }, 32);
+  }
+  function cmStart() { cmChoices.classList.remove("hide"); cmSay(CM_GREET); }
+  function cmStop() { clearInterval(cmTimer); cmTyping = false; }
+  $(".cm-dialog").addEventListener("click", e => { if (cmTyping && !e.target.closest("button")) cmFinish(); });
+  cmChoices.addEventListener("click", e => { if (e.target.closest("button")) cmSay(CM_PENDING); });
+
   $(".lobby-dialog").addEventListener("click", e => { if (lbTyping && !e.target.closest("button")) lbFinish(); });
   lbPrev.addEventListener("click", () => { if (lbPos > 0) { lbPos--; lbShow(false); } });
   lbNext.addEventListener("click", () => { if (lbPos < lbSteps.length - 1) { lbPos++; lbShow(false); } });

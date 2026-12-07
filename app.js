@@ -63,7 +63,7 @@
   ];
   const S_TEXT_MAX = 150; // 소형 패드 안에서 "사용중(핸들)"이 차지할 최대 가로 길이
 
-  const svgF = $("#svgFleet"), cheonma = $("#cheonma"), fMsg = $("#fMsg");
+  const svgF = $("#svgFleet"), cheonma = $("#cheonma"), hangar = $("#hangar"), fMsg = $("#fMsg");
   const stage = $("#stage"), shop = $("#shop"), lobby = $("#lobby"), intro = $("#intro"), discord = $("#discord"), meet = $("#meet");
   const svgP = $("#svgPersp"), svgT = $("#svgTop"), svg8 = $("#svg890"), hint = $("#hint");
   let state = "home";
@@ -114,7 +114,7 @@
       poly(svgP, SHIP, "hs ship", "청해진(Kraken Privateer)", () => go("zoom"));
     } else if (state === "z890") {
       poly(svg8, SHIP890, "hs ship", "금성 원 선체 · 승무원 안내", () => go("lobby"));
-      poly(svg8, HANGAR890, "hs ship", "격납고 문 · 디스코드 채널 초대", () => { dcFromHeader = false; go("discord"); });
+      poly(svg8, HANGAR890, "hs ship", "격납고 문 · 정비중", () => go("hangar"));
     } else if (state === "zoom") {
       poly(svgP, HULL_REAR, "hs", "선체 · 상점", () => go("shop"));
       poly(svgP, PAD_REGION, "hs", "패드 · 이착륙 신고", () => go("pads"));
@@ -174,11 +174,11 @@
   // 패드 화면 하단 안내줄: 정비·폐쇄(예정 포함)면 상태를 알려줘요
   const PADS_HINT = "<b>패드 번호</b>를 누르면 착륙·이륙 요청, 오른쪽 <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.";
   const HINTS = {
-    home: "<b>청해진(Drake Kraken Privateer)</b>은 착륙 신청과 포구 상점, <b>금성 원(890 JUMP)</b>은 디스코드 및 890 JUMP 소개, <b>헐C</b>는 사공 천마, <b>금성</b>은 금성상회 안내를 확인할 수 있어요.",
+    home: "<b>청해진(Drake Kraken Privateer)</b>은 착륙 신청과 포구 상점, <b>금성 원(890 JUMP)</b>은 890 JUMP 소개, <b>헐C</b>는 사공 천마, <b>금성</b>은 금성상회 안내를 확인할 수 있어요.",
     zoom: "<b>패드</b>를 누르면 착륙·이륙 요청, <b>선체</b>를 누르면 포구 상점 페이지로 넘어가요.",
     pads: PADS_HINT,
     zhc: "앞쪽 <b>선체</b>를 누르면 금성상회 사공 천마를 만나고, <b>화물</b>을 누르면 UEX 홈페이지가 새 탭으로 열려요.",
-    z890: "왼쪽 <b>격납고 문</b>을 누르면 디스코드 채널 초대 링크로 이동하거나 복사할 수 있고, <b>선체</b>를 누르면 승무원 안내 페이지로 넘어가요."
+    z890: "왼쪽 <b>격납고 문</b>은 현재 정비 중이고, <b>선체</b>를 누르면 승무원 안내 페이지로 넘어가요."
   };
   function showHint() {
     let html = HINTS[state] || "", tone = "";
@@ -199,11 +199,11 @@
 
   function go(next) {
     state = next;
-    const inShop = next === "shop", inLobby = next === "lobby", inIntro = next === "intro", inDiscord = next === "discord", inMeet = next === "meet", inCheonma = next === "cheonma";
-    meet.hidden = !inMeet; cheonma.hidden = !inCheonma;
-    stage.hidden = inShop || inLobby || inIntro || inDiscord || inMeet || inCheonma; shop.hidden = !inShop; lobby.hidden = !inLobby; intro.hidden = !inIntro; discord.hidden = !inDiscord;
-    if (!inShop && !inLobby && !inIntro && !inDiscord && !inMeet && !inCheonma) { stage.dataset.state = next; }
-    document.body.classList.toggle("on-stage", !(inShop || inLobby || inIntro || inDiscord || inMeet || inCheonma));
+    const inShop = next === "shop", inLobby = next === "lobby", inIntro = next === "intro", inDiscord = next === "discord", inMeet = next === "meet", inCheonma = next === "cheonma", inHangar = next === "hangar";
+    meet.hidden = !inMeet; cheonma.hidden = !inCheonma; hangar.hidden = !inHangar;
+    stage.hidden = inShop || inLobby || inIntro || inDiscord || inMeet || inCheonma || inHangar; shop.hidden = !inShop; lobby.hidden = !inLobby; intro.hidden = !inIntro; discord.hidden = !inDiscord;
+    if (!inShop && !inLobby && !inIntro && !inDiscord && !inMeet && !inCheonma && !inHangar) { stage.dataset.state = next; }
+    document.body.classList.toggle("on-stage", !(inShop || inLobby || inIntro || inDiscord || inMeet || inCheonma || inHangar));
     hideMsg();
     if (inLobby) lobbyStart(); else lobbyStop();
     if (inCheonma) cmStart(); else cmStop();
@@ -259,6 +259,7 @@
     else if (state === "discord") go(dcFromHeader ? "home" : "z890");
     else if (state === "lobby") go("z890");
     else if (state === "cheonma") go("zhc");
+    else if (state === "hangar") go("z890");
     else if (state === "zhc") go("home");
     else go("home");
   }
@@ -574,28 +575,4 @@
   });
 
   go("home");
-})();
-
-// ---------- 디스코드 초대 페이지 ----------
-(function () {
-  const $ = (s) => document.querySelector(s);
-  const link = (window.CONFIG && window.CONFIG.DISCORD_INVITE) || "";
-  const url = $("#dcUrl"), join = $("#dcJoin"), copy = $("#dcCopy"), note = $("#dcNote");
-  if (!url) return;
-  if (!link) {
-    url.textContent = "초대 링크를 준비 중이에요";
-    join.disabled = true; copy.disabled = true;
-    return;
-  }
-  url.textContent = link;
-  join.addEventListener("click", () => window.open(link, "_blank", "noopener"));
-  copy.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(link); }
-    catch (_) {
-      const t = document.createElement("textarea"); t.value = link; document.body.appendChild(t); t.select();
-      try { document.execCommand("copy"); } catch (__) {} t.remove();
-    }
-    note.textContent = "초대 링크를 복사했어요. 디스코드에서 붙여넣어 입장해 주세요.";
-    copy.textContent = "복사 완료 ✓"; setTimeout(() => { copy.textContent = "링크 복사"; }, 2000);
-  });
 })();

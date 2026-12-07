@@ -549,21 +549,39 @@
   }
   function lobbyStop() { clearInterval(lbTimer); lbTyping = false; }
   // ---------- 헐C 사공 천마 대화 ----------
-  // 대사는 여기서 고쳐요. 선택지 뒤 이어지는 대화는 구현 예정이에요.
-  const CM_GREET = "어서 오세요. 금성상회 사공 천마입니다. 금성상회의 무역선 Hull C에 오신 것을 환영합니다.\n궁금하신 내용이 있으시면 언제든 여쭤봐주세요.";
-  const CM_PENDING = "그 내용은 아직 준비 중이에요.";
-  const cmText = $("#cmText"), cmMore = $("#cmMore"), cmChoices = $("#cmChoices");
-  let cmTimer = null, cmFull = "", cmTyping = false;
-  function cmFinish() { clearInterval(cmTimer); cmText.textContent = cmFull; cmTyping = false; cmMore.classList.add("show"); }
-  function cmSay(text) {
-    clearInterval(cmTimer); cmFull = text; cmText.textContent = ""; cmTyping = true; cmMore.classList.remove("show");
+  // 대사·선택지·이미지는 여기서 고쳐요. next = 눌렀을 때 이동할 단계, card = 왼쪽 위에 띄울 이미지(없으면 null)
+  const CM = {
+    greet: { text: "어서 오세요. 금성상회 사공 천마입니다. 금성상회의 무역선 Hull C에 오신 것을 환영합니다.\n궁금하신 내용이 있으시면 언제든 여쭤봐주세요.", card: null,
+      choices: [{ next: "price", label: "> 5일장 시세표는 뭐에요?" }, { next: "route", label: "> 추천하는 무역 루트가 있나요?" }] },
+    price: { text: "5일장 장부는 닷새마다 UEX 제보 시세로 뽑는 품목별 순위표예요.\n마진율, SCU당 이익, 유동성, 가격 안정성을 합친 점수 순으로 줄을 세웠어요.", card: "img/cm_ledger.webp",
+      choices: [{ next: "trust", label: "> 신뢰도가 뭐에요?" }, { next: "greet", label: "> 처음으로" }] },
+    trust: { text: "신뢰도는 UEX 제보가 얼마나 최근인지를 알려 드려요.\n높음은 24시간 이내 제보, 보통은 72시간 이내 제보예요.\n거래 직전에는 UEX 실시간 시세를 꼭 확인해 주세요.", card: "img/cm_ledger.webp",
+      choices: [{ next: "greet", label: "> 처음으로" }] },
+    route: { text: "수익금 10만 aUEC 이상 되는 길 위주로 골랐어요.\n모든 배는 화물칸을 가득 채웠을 때를 기준으로 했어요.", card: "img/cm_journal.webp",
+      choices: [{ next: "money", label: "> 투자금과 수익금은 뭐가 달라요?" }, { next: "greet", label: "> 처음으로" }] },
+    money: { text: "투자금은 화물칸을 가득 채우는 데 드는 돈이에요.\n수익금은 다 팔았을 때 예상되는 이익이고요. 팔면서 값이 내려가면 조금 줄 수 있어요.", card: "img/cm_journal.webp",
+      choices: [{ next: "greet", label: "> 처음으로" }] }
+  };
+  const cmText = $("#cmText"), cmChoices = $("#cmChoices"), cmCard = $("#cmCard"), cmCardImg = $("#cmCardImg");
+  const cmLight = $("#cmLightbox"), cmLightImg = $("#cmLightImg");
+  let cmTimer = null, cmFull = "", cmTyping = false, cmKey = "greet";
+  function cmFinish() { clearInterval(cmTimer); cmText.textContent = cmFull; cmTyping = false; }
+  function cmShow(key) {
+    cmKey = key; const s = CM[key];
+    clearInterval(cmTimer); cmFull = s.text; cmText.textContent = ""; cmTyping = true;
+    if (s.card) { if (cmCardImg.getAttribute("src") !== s.card) { cmCardImg.src = s.card; cmCard.hidden = true; void cmCard.offsetWidth; } cmCard.hidden = false; }
+    else cmCard.hidden = true;
+    cmChoices.innerHTML = ""; s.choices.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.dataset.next = c.next; b.textContent = c.label; cmChoices.appendChild(b); });
     let i = 0;
     cmTimer = setInterval(() => { cmText.textContent = cmFull.slice(0, ++i); if (i >= cmFull.length) cmFinish(); }, 32);
   }
-  function cmStart() { cmChoices.classList.remove("hide"); cmSay(CM_GREET); }
-  function cmStop() { clearInterval(cmTimer); cmTyping = false; }
+  function cmStart() { cmShow("greet"); }
+  function cmStop() { clearInterval(cmTimer); cmTyping = false; cmLight.hidden = true; }
   $(".cm-dialog").addEventListener("click", e => { if (cmTyping && !e.target.closest("button")) cmFinish(); });
-  cmChoices.addEventListener("click", e => { if (e.target.closest("button")) cmSay(CM_PENDING); });
+  cmChoices.addEventListener("click", e => { const b = e.target.closest("button"); if (b) cmShow(b.dataset.next); });
+  cmCard.addEventListener("click", () => { cmLightImg.src = cmCardImg.src; cmLight.hidden = false; });
+  cmLight.addEventListener("click", () => { cmLight.hidden = true; });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") cmLight.hidden = true; });
 
   $(".lobby-dialog").addEventListener("click", e => { if (lbTyping && !e.target.closest("button")) lbFinish(); });
   lbPrev.addEventListener("click", () => { if (lbPos > 0) { lbPos--; lbShow(false); } });

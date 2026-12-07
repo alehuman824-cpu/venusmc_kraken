@@ -384,6 +384,16 @@ body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #
 .cheonma .lobby-choices button{background:rgba(20,34,74,.92);border-color:#d4af5a}
 .cheonma .lobby-choices button:hover{background:#d4af5a;color:#0c1838}
 .cheonma .lobby-more{color:rgba(240,213,138,.8)}
+.cm-card{position:absolute;left:3cqw;top:3.5cqh;height:58cqh;z-index:4;padding:0;border:2px solid #d4af5a;border-radius:4px;background:#eee3cc;
+  box-shadow:0 10px 36px rgba(0,0,0,.65);cursor:zoom-in;animation:cmIn .45s ease both}
+.cm-card[hidden]{display:none}
+.cm-card img{height:100%;width:auto;display:block}
+.cm-zoom{position:absolute;right:8px;bottom:8px;background:rgba(12,24,58,.88);border:1px solid #d4af5a;color:#f0d58a;font-size:clamp(11px,1.7cqh,15px);padding:.5cqh 1cqw;border-radius:3px}
+@keyframes cmIn{from{opacity:0;transform:translateY(-1.5cqh)}to{opacity:1;transform:none}}
+.cm-lightbox{position:fixed;inset:0;z-index:60;background:rgba(3,6,16,.88);display:grid;place-items:center;cursor:zoom-out;padding:2vh 2vw}
+.cm-lightbox[hidden]{display:none}
+.cm-lightbox img{max-width:96vw;max-height:94vh;width:auto;height:auto;border:2px solid #d4af5a;border-radius:4px;box-shadow:0 10px 60px #000}
+@media (max-width:640px){.cm-card{height:auto;width:62cqw;top:2cqh}.cm-card img{width:100%;height:auto}}
 @media (max-width:640px){.cheonma .lobby-text{max-width:100%}.cheonma .lobby-dialog{height:44cqh}.cheonma .lobby-choices{flex-direction:column;align-items:flex-end;height:auto;gap:1cqh}}
 
 /* 스콜피우스 교신 메시지: 4가지 표시 방식 (body[data-msg]) */

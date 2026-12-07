@@ -215,9 +215,9 @@ body.on-stage footer{padding:8px 12px 12px;color:#9aa6c2;text-shadow:0 1px 3px #
 .intro-notice{margin-top:16px;padding:10px 16px;background:rgba(216,178,90,.08);border:1px solid rgba(216,178,90,.35)}
 .intro-notice .ko{margin:0;font-size:14px;font-weight:500;line-height:1.6}
 .intro-notice .en{font-size:12px}
-.intro-body{display:grid;grid-template-columns:260px 1fr;gap:20px;margin-top:18px;align-items:start}
+.intro-body{display:grid;grid-template-columns:230px 1fr;gap:20px;margin-top:18px;align-items:start}
 .intro-nav{display:flex;flex-direction:column;gap:6px;position:sticky;top:8px}
-.intro-nav button{display:grid;grid-template-columns:30px 1fr;column-gap:8px;text-align:left;padding:10px 12px;border-radius:6px;
+.intro-nav button{display:grid;grid-template-columns:1fr;text-align:left;justify-items:start;padding:10px 16px;border-radius:6px;
   background:#121826;border:1px solid #2c2a1f;color:#d9d2c2}
 .intro-nav button i{grid-row:1 / span 2;font:900 18px "Noto Serif KR",serif;font-style:normal;color:#d8b25a;align-self:center}
 .intro-nav button b{font-size:14px;font-weight:600;line-height:1.35}

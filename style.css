@@ -477,3 +477,4 @@ body[data-msg="D"] .fmsg .txt{font-size:clamp(16px,1.6vw,22px);font-weight:600;t
 .btn-ico img{width:22px;height:22px;flex:none}
 .story-cap .note{margin:14px 0 0;font-size:13px;line-height:1.6;color:#d9d2bd;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .story-cap .note b{display:inline-block;margin-right:8px;padding:1px 8px;border:1px solid rgba(240,213,138,.6);border-radius:3px;font-weight:500;font-size:12px;color:#f0d58a}
+.story-body p.sum{white-space:pre-line}
